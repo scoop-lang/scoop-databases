@@ -1,0 +1,100 @@
+package scoop.db.postgresql
+
+import scoop.bytes.*
+import scoop.db.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.sql.wire.*
+import scoop.db.wire.*
+import scoop.text.*
+
+internal val be = ByteOrder.BigEndian
+
+internal fun ByteArrayBuilder.frame(tag: Char, body: ByteArrayBuilder = ByteArrayBuilder()) {
+    if (tag != '\u0000') putByte(tag.code.toInt())
+    checkWire(body.size <= 2147483643L, "PostgreSQL message too large")
+    writeInt32(body.size.toInt() + 4, be)
+    append(body.toByteArray())
+}
+
+internal class Message(val tag: Char, val data: ByteArrayReader)
+
+internal suspend fun Wire.packet(): Message {
+    val header = ByteArrayReader(read(5L))
+    val tag = header.byte().toChar()
+    val length = header.readInt32(be).toLong() - 4L
+    return Message(tag, ByteArrayReader(read(length)))
+}
+
+internal fun pgError(body: ByteArrayReader): SqlServerException {
+    var state = ""
+    var message = "PostgreSQL server error"
+    while (true) {
+        val tag = body.byte()
+        if (tag == 0) break
+        val value = body.cstring()
+        if (tag == 67) state = value
+        if (tag == 77) message = value
+    }
+    return SqlServerException("postgresql", message, state)
+}
+
+internal fun valueText(value: RowValue): String = when (value) {
+    case RowValue.Boolean(val n) -> if (n) "t" else "f"
+    case RowValue.Text(val n) -> n
+    case RowValue.Signed(val n) -> n.toString()
+    case RowValue.Unsigned(val n) -> n.toString()
+    case RowValue.Float32(val n) -> n.toString()
+    case RowValue.Float64(val n) -> n.toString()
+    case RowValue.Bytes(val bytes) -> "\\x" + bytes.toHexString()
+    else -> throw IllegalArgumentException(Some("expected non-null SQL scalar"))
+}
+
+internal fun bind(name: String, args: Array<SqlParameter>): ByteArrayBuilder {
+    val body = ByteArrayBuilder()
+    body.cstring("")
+    body.cstring(name)
+    body.writeInt16(0, be)
+    body.writeUInt16(args.size.toUShort(), be)
+    for (arg in args) {
+        when (arg.value) {
+            case RowValue.Null -> body.writeInt32(-1, be)
+
+            else -> {
+                val bytes = valueText(arg.value).toByteArray()
+                checkWire(bytes.size <= 2147483647L, "parameter too large")
+                body.writeInt32(bytes.size.toInt(), be)
+                body.append(bytes)
+            }
+        }
+    }
+    body.writeInt16(0, be)
+    return body
+}
+
+internal fun decode(oid: Int, text: String): RowValue = when (oid) {
+    16 -> {
+        checkWire(text == "t" || text == "f", "invalid PostgreSQL boolean")
+        RowValue.Boolean(text == "t")
+    }
+
+    17 -> {
+        checkWire(text.startsWith("\\x"), "bytea_output must be hex")
+        RowValue.Bytes(text.substring(2L).hexToByteArray())
+    }
+
+    20, 21, 23 -> RowValue.Signed(text.toLong())
+    26 -> RowValue.Unsigned(text.toULong())
+    700 -> RowValue.Float32(text.toFloat())
+    701 -> RowValue.Float64(text.toDouble())
+    else -> RowValue.Text(text)
+}
+
+internal fun affected(tag: String): Long? {
+    val parts = tag.split(' ')
+    return when (parts[0L]) {
+        "UPDATE", "INSERT", "DELETE", "MERGE", "MOVE", "FETCH", "COPY" ->
+            parts[parts.size - 1L].toLongOrNone()
+        else -> None
+    }
+}

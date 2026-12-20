@@ -1,0 +1,54 @@
+package scoop.db.mongodb
+
+import scoop.db.wire.*
+import scoop.text.*
+import scoop.test.*
+
+@Test
+private class BsonTests {
+    @Test
+    fun `BSON example keeps type and field order`() {
+        val simple = Document([("hello", Bson.Text("world"))])
+        assertEquals("160000000268656c6c6f0006000000776f726c640000", simple.encode().toHexString())
+        val id = "0123456789abcdef01234567".hexToByteArray()
+        val doc = Document(
+            [
+                ("_id", Bson.ObjectId(id)),
+                ("雪", Bson.Text("a\u0000b")),
+                (
+                    "values",
+                    Bson.Values([Bson.Int32(1), Bson.Int64(-1L), Bson.Null, Bson.Object(simple)])
+                ),
+                ("file", Bson.Binary([0, -1], 2)),
+                ("date", Bson.DateTime(123L)),
+                ("price", Bson.Real(1.25))
+            ]
+        )
+        val back = Document.decode(doc.encode())
+        assertEquals(id.toHexString(), back.require("_id").bytes().toHexString())
+        assertEquals("a\u0000b", back.require("雪").stringValue())
+        assertEquals(-1L, back.require("values").array()[1L].longValue())
+        assertEquals(
+            "world",
+            back.require("values").array()[3L].document().require("hello").stringValue()
+        )
+        assertEquals(doc.encode().toHexString(), back.encode().toHexString())
+    }
+
+    @Test
+    fun `reject invalid lengths tags boolean and array indexes`() {
+        for (
+            hex in [
+                "04000000",
+                "0500000001",
+                "050000000000",
+                "0800000020780000",
+                "090000000878000200",
+                "10000000047800080000000a31000000"
+            ]
+        ) {
+            assertFailsWith<ProtocolException> { Document.decode(hex.hexToByteArray()) }
+        }
+        assertFailsWith<IllegalArgumentException> { Document([("x", Bson.ObjectId([]))]).encode() }
+    }
+}

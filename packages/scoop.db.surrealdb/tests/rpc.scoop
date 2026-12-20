@@ -1,0 +1,34 @@
+package scoop.db.surrealdb
+
+import scoop.json.*
+import scoop.test.*
+
+@Test
+private class RpcTests {
+    @Test
+    fun `null result differs from missing result`() {
+        val actual = Json.parse("{\"result\":\"surrealdb-2.3.10\"}")
+        assertEquals("surrealdb-2.3.10", unwrapRpc("version", 1L, actual).asString())
+        val ok = Json.parse("{\"id\":1,\"result\":null}")
+        assertEquals(JsonValueKind.Null, unwrapRpc("select", 1L, ok).kind)
+        assertFailsWith<SurrealException> { unwrapRpc("select", 2L, ok) }
+        assertFailsWith<SurrealException> { unwrapRpc("select", 1L, Json.parse("{\"id\":1}")) }
+    }
+
+    @Test
+    fun `report RPC code and statement index separately`() {
+        val error = assertFailsWith<SurrealException> {
+            unwrapRpc("query", 3L, Json.parse("{\"error\":{\"code\":-32602,\"message\":\"bad\"}}"))
+        }
+        assertEquals(Some(-32602L), error.code)
+        val query = assertFailsWith<SurrealException> {
+            statements(
+                Json
+                    .parse(
+                        "[{\"status\":\"OK\",\"result\":[]},{\"status\":\"ERR\",\"result\":\"bad\"}]"
+                    )
+            )
+        }
+        assertEquals(Some(1L), query.statement)
+    }
+}

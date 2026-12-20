@@ -1,0 +1,120 @@
+package scoop.db.mysql
+
+import scoop.bytes.*
+import scoop.db.sql.wire.*
+import scoop.db.wire.*
+
+internal val le = ByteOrder.LittleEndian
+
+private const val packetMax: Long = 16777215L
+
+internal fun ByteArrayReader.u16(): Int = readUInt16(le).toInt()
+
+internal fun ByteArrayReader.u24(): Int = u16() + (byte() shl 16)
+
+internal fun ByteArrayReader.length(): Long {
+    val marker = byte()
+    return when (marker) {
+        252 -> u16().toLong()
+        253 -> u24().toLong()
+
+        254 -> {
+            val n = readInt64(le)
+            checkWire(n >= 0L, "MySQL length exceeds Long")
+            n
+        }
+
+        251, 255 -> throw ProtocolException("invalid length prefix")
+        else -> marker.toLong()
+    }
+}
+
+internal fun ByteArrayBuilder.sized(bytes: Array<Byte>) {
+    val n = bytes.size
+    if (n < 251L)
+        putByte(n.toInt())
+    else if (n < 65536L) {
+        putByte(252)
+        writeUInt16(n.toUShort(), le)
+    } else if (n <= packetMax) {
+        putByte(253)
+        writeUInt16(n.toUShort(), le)
+        putByte((n shr 16L).toInt())
+    } else {
+        putByte(254)
+        writeInt64(n, le)
+    }
+    append(bytes)
+}
+
+internal class Packets(val wire: Wire) {
+    private var sequence = 0
+    var status = 0
+
+    suspend fun command(tag: Int, payload: Array<Byte>) {
+        sequence = 0
+        val body = ByteArrayBuilder()
+        body.putByte(tag)
+        body.append(payload)
+        send(body.toByteArray())
+    }
+
+    suspend fun send(body: Array<Byte>) {
+        var offset = 0L
+        while (true) {
+            val left = body.size - offset
+            val size = if (left > packetMax) packetMax else left
+            val out = ByteArrayBuilder(4L + size)
+            out.writeInt32(size.toInt() or (sequence shl 24), le)
+            sequence = (sequence + 1) and 255
+            if (size == body.size)
+                out.append(body)
+            else {
+                val start = offset
+                out.append(Array<Byte>(size) { i -> body[start + i] })
+            }
+            wire.send(out.toByteArray())
+            if (size < packetMax) return
+            offset += size
+        }
+    }
+
+    suspend fun receive(): ByteArrayReader {
+        val body = message()
+        if (body.byte() == 255) {
+            val code = body.u16()
+            // InnoDB rolls back the transaction on ER_LOCK_DEADLOCK.
+            if (code == 1213) status = 0
+            var state = ""
+            if (body.remaining >= 6L) {
+                if (body.byte() == 35)
+                    state = String.fromUtf8(body.readBytes(5L))
+                else
+                    body.seek(3L)
+            }
+            throw SqlServerException(
+                "mysql",
+                String.fromUtf8(body.readBytes(body.remaining)),
+                state,
+                Some(code)
+            )
+        }
+        body.seek(0L)
+        return body
+    }
+
+    private suspend fun message(): ByteArrayReader {
+        val payload = ByteArrayBuilder()
+        while (true) {
+            val header = ByteArrayReader(wire.read(4L))
+            val size = header.u24().toLong()
+            checkWire(header.byte() == sequence, "MySQL packet sequence mismatch")
+            sequence = (sequence + 1) and 255
+            checkWire(payload.size + size <= 67108864L, "MySQL message too large")
+            if (payload.size == 0L && size < packetMax) return ByteArrayReader(wire.read(size))
+            payload.append(wire.read(size))
+            if (size < packetMax) break
+        }
+        return ByteArrayReader(payload.toByteArray())
+    }
+}

@@ -1,0 +1,41 @@
+package scoop.db.mysql
+
+import scoop.bytes.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.wire.*
+import scoop.test.*
+import scoop.text.*
+
+@Test
+private class MysqlTests {
+    @Test
+    fun `length coding handles reserved 251 and three byte prefix`() {
+        val reader = ByteArrayReader("fafcfb00fd000001fe0000000100000000".hexToByteArray())
+        assertEquals(250L, reader.length())
+        assertEquals(251L, reader.length())
+        assertEquals(65536L, reader.length())
+        assertEquals(16777216L, reader.length())
+        assertFailsWith<ProtocolException> { ByteArrayReader("fb".hexToByteArray()).length() }
+    }
+    @Test
+    fun `execute sends the parameter bitmap without the two reserved result bits`() {
+        val value = executeBody(1L, [SqlParameter(RowValue.Null), SqlParameter(RowValue.Text("a"))])
+        assertEquals("01000000000100000001010600fd000161", value.toHexString())
+        val row = binaryRow(
+            ByteArrayReader("040161".hexToByteArray()),
+            [Field("a", 8, false, false), Field("b", 253, false, false)]
+        )
+        assertTrue(RowCell(row[0L]).isNull())
+        assertEquals("a", RowCell(row[1L]).readString())
+    }
+    @Test
+    fun `unsigned and fractional datetime are lossless`() {
+        val data = ByteArrayReader("ffffffffffffffff0be80703040506077b000000".hexToByteArray())
+        assertEquals(ULong.MAX_VALUE, RowCell(scalar(data, Field("a", 8, true, false))).readULong())
+        assertEquals(
+            "2024-03-04 05:06:07.000123",
+            RowCell(scalar(data, Field("b", 12, false, false))).readString()
+        )
+    }
+}

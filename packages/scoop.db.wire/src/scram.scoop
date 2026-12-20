@@ -1,0 +1,94 @@
+package scoop.db.wire
+
+import scoop.bytes.*
+import scoop.crypto.*
+import scoop.io.encoding.Base64
+import scoop.text.*
+
+private val sha = DigestAlgorithm.Sha256
+
+private fun mac(key: Array<Byte>, input: Array<Byte>): Array<Byte> = SecretKey
+    .fromBytes(key)
+    .use { secret -> hmac(sha, secret, input) }
+
+// SCRAM Hi() needs exactly one SHA-256 block.
+private fun salted(password: String, salt: Array<Byte>, rounds: Int): Array<Byte> {
+    val block = ByteArrayBuilder()
+    block.append(salt)
+    block.writeInt32(1, ByteOrder.BigEndian)
+    return SecretKey
+        .fromBytes(password.toByteArray())
+        .use { key ->
+            var u = hmac(sha, key, block.toByteArray())
+            val first = u
+            val sum = MutableArray<Byte>(32L) { i -> first[i] }
+            for (_round in 1..<rounds) {
+                u = hmac(sha, key, u)
+                for (i in 0L..<32L)
+                    sum[i] = sum[i] xor u[i]
+            }
+            sum.toArray()
+        }
+}
+
+private fun field(fields: List<String>, prefix: String): String {
+    var value: String? = None
+    for (part in fields) {
+        checkWire(!part.startsWith("m="), "unknown mandatory SCRAM extension")
+        if (part.startsWith(prefix)) {
+            checkWire(value == None, "duplicate SCRAM field")
+            value = Some(part.substring(2L))
+        }
+    }
+    return value ?: throw ProtocolException("missing SCRAM field " + prefix)
+}
+
+/** One SCRAM-SHA-256 exchange shared by MongoDB and PostgreSQL. */
+public class Scram internal constructor(user: String, private val nonce: String) {
+    private val bare = "n=" + user.replace("=", "=3D").replace(",", "=2C") + ",r=" + nonce
+    public val first: String get() = "n,," + bare
+
+    public constructor(user: String) : this(user, Base64.Default.encode(secureRandomBytes(24L))) {}
+
+    public fun respond(challenge: String, password: String): ScramProof {
+        val fields = challenge.split(',')
+        val combined = field(fields, "r=")
+        checkWire(
+            combined.startsWith(nonce) && combined.byteLength > nonce.byteLength,
+            "invalid SCRAM nonce"
+        )
+        val salt = Base64.Default.decode(field(fields, "s="))
+        val rounds = field(fields, "i=").toInt()
+        checkWire(rounds >= 4096 && rounds <= 1000000, "invalid SCRAM iteration count")
+        val key = salted(password, salt, rounds)
+        val client = mac(key, "Client Key".toByteArray())
+        val finalMessage = "c=biws,r=" + combined
+        val message = (bare + "," + challenge + "," + finalMessage).toByteArray()
+        val signature = mac(digest(sha, client), message)
+        val proof = Array<Byte>(32L) { i -> client[i] xor signature[i] }
+        return ScramProof(
+            finalMessage + ",p=" + Base64.Default.encode(proof),
+            mac(key, "Server Key".toByteArray()), message
+        )
+    }
+}
+
+public class ScramProof internal constructor(
+    public val reply: String,
+    private val serverKey: Array<Byte>,
+    private val transcript: Array<Byte>
+) {
+    public fun verify(finalMessage: String) {
+        val fields = finalMessage.split(',')
+        checkWire(!finalMessage.startsWith("e="), "SCRAM authentication rejected")
+        val expected = Base64.Default.decode(field(fields, "v="))
+        SecretKey
+            .fromBytes(serverKey)
+            .use { key ->
+                checkWire(
+                    verifyHmac(sha, key, transcript, expected),
+                    "SCRAM server signature mismatch"
+                )
+            }
+    }
+}

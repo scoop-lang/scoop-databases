@@ -1,0 +1,23 @@
+schema = 1
+
+[cone]
+group = "scoop"
+name = "scoop-databases-integration"
+version = "0.1.0"
+kind = "executable"
+
+[dependencies]
+"scoop:scoop.std" = "0.1.0"
+"scoop:scoop.asyncio" = "0.1.0"
+"scoop:scoop.db" = "0.1.2"
+"scoop:scoop.db.sql" = "0.1.2"
+"scoop:scoop.db.sql.wire" = { path = "../packages/scoop.db.sql.wire", version = "0.1.0" }
+"scoop:scoop.db.wire" = { path = "../packages/scoop.db.wire", version = "0.1.0" }
+"scoop:scoop.db.mysql" = { path = "../packages/scoop.db.mysql", version = "0.1.0" }
+"scoop:scoop.db.postgresql" = { path = "../packages/scoop.db.postgresql", version = "0.1.0" }
+"scoop:scoop.db.mongodb" = { path = "../packages/scoop.db.mongodb", version = "0.1.0" }
+"scoop:scoop.db.surrealdb" = { path = "../packages/scoop.db.surrealdb", version = "0.1.0" }
+"scoop:scoop.json" = "0.1.0"
+"scoop:scoop.platform" = "0.1.0"
+"scoop:scoop.tls" = "0.1.0"
+"scoop:scoop.tls.asyncio" = "0.1.0"

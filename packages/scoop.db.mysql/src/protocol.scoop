@@ -1,0 +1,95 @@
+package scoop.db.mysql
+
+import scoop.bytes.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.sql.wire.*
+import scoop.db.wire.*
+
+internal class MySql(private val packets: Packets) : SqlProtocol {
+    private var fields: Array<Field> = []
+    public override val wire: Wire get() = packets.wire
+    public override val inTransaction: Boolean get() = (packets.status and 1) != 0
+    public override val aborted: Boolean get() = false
+
+    public override suspend fun terminate() {
+        packets.command(1, [])
+    }
+
+    private fun ok(data: ByteArrayReader): Long {
+        checkWire(data.byte() == 0, "expected MySQL OK")
+        val count = data.length()
+        data.length()
+        packets.status = data.u16()
+        checkWire((packets.status and 8) == 0, "unexpected additional result")
+        return count
+    }
+
+    private fun eof(data: ByteArrayReader) {
+        checkWire(data.byte() == 254 && data.remaining == 4L, "expected MySQL EOF")
+        data.skip(2L)
+        packets.status = data.u16()
+        checkWire((packets.status and 8) == 0, "unexpected additional result")
+    }
+
+    public override suspend fun control(sql: String) {
+        packets.command(3, sql.toByteArray())
+        ok(packets.receive())
+    }
+
+    private suspend fun skipDefinitions(count: Int) {
+        if (count == 0) return
+        for (_i in 0..<count)
+            packets.receive()
+        eof(packets.receive())
+    }
+
+    public override suspend fun prepare(sql: String): Prepared {
+        packets.command(22, sql.toByteArray())
+        val data = packets.receive()
+        checkWire(data.byte() == 0, "expected MySQL prepare response")
+        val id = data.readUInt32(le).toLong()
+        val columns = data.u16()
+        val parameters = data.u16()
+        skipDefinitions(parameters)
+        skipDefinitions(columns)
+        return Prepared(
+            id,
+            Array<SqlParameterInfo>(parameters.toLong()) { i -> SqlParameterInfo(i, None) }
+        )
+    }
+
+    public override suspend fun release(id: Long) {
+        val body = ByteArrayBuilder()
+        body.writeInt32(id.toInt(), le)
+        packets.command(25, body.toByteArray())
+    }
+
+    public override suspend fun execute(id: Long, arguments: Array<SqlParameter>): Response {
+        packets.command(23, executeBody(id, arguments))
+        val data = packets.receive()
+        val first = data.byte()
+        data.seek(0L)
+        if (first == 0) return Response.Update(Some(ok(data)))
+        val count = data.length()
+        checkWire(count > 0L && count <= 65535L, "invalid MySQL column count")
+        val columns = ArrayList<Column>()
+        val decoders = ArrayList<Field>()
+        for (_i in 0L..<count) {
+            val field = column(packets.receive())
+            columns.add(Column(field.name, Some(field.type.toString())))
+            decoders.add(field)
+        }
+        eof(packets.receive())
+        fields = decoders.toArray()
+        return Response.Rows(RowSchema.fromColumns(columns))
+    }
+
+    public override suspend fun next(): Array<RowValue>? {
+        val data = packets.receive()
+        if (data.byte() == 0) return Some(binaryRow(data, fields))
+        data.seek(0L)
+        eof(data)
+        return None
+    }
+}

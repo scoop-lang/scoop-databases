@@ -1,0 +1,70 @@
+package scoop.db.sql.wire
+
+import scoop.db.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.wire.timed
+
+internal class PreparedStatement(val session: Session, val owner: Tx?, val plan: Prepared) :
+    Statement {
+    var closed = false
+    public override val isClosed: Boolean
+        get() = closed || session.isClosed || owner?.finished == Some(true)
+    public override val parameters: Array<SqlParameterInfo> get() = plan.parameters
+    public override suspend fun execute(
+        arguments: SqlArguments,
+        options: DbCallOptions
+    ): SqlResult {
+        if (isClosed) throw DbClosedException("execute")
+        return session.execute(this, arguments, options)
+    }
+    public override suspend fun close() {
+        if (isClosed) return
+        val target = this
+        nonCancellableScope { target.session.release(target) }
+    }
+}
+
+internal class Rows(
+    val session: Session,
+    val statement: PreparedStatement,
+    public override val schema: RowSchema
+) : ResultSet {
+    var ended = false
+    var closed = false
+    public override val isClosed: Boolean get() = closed || statement.isClosed
+    public override suspend fun next(options: DbCallOptions): Row? {
+        if (isClosed) throw DbClosedException("next")
+        if (ended) return timed<Row?>("next", options) { None }
+        return session.read(this, options)
+    }
+    public override suspend fun close() {
+        if (isClosed) return
+        val connection = session
+        if (!ended) nonCancellableScope { connection.closeRows() }
+        closed = true
+    }
+}
+
+internal class Tx(val session: Session) : SqlTransaction {
+    var status = SqlTransactionState.Active
+    public override val state: SqlTransactionState
+        get() = if (session.isClosed && status == SqlTransactionState.Active)
+            SqlTransactionState.Invalid
+        else
+            status
+    val finished: Boolean get() = state != SqlTransactionState.Active
+    public override suspend fun prepare(sql: String, options: DbCallOptions): Statement = session
+        .prepareFor(Some(this), sql, options)
+    public override suspend fun commit(options: DbCallOptions) {
+        session.finish(this, true, options)
+    }
+    public override suspend fun rollback() {
+        if (finished) return
+        val tx = this
+        nonCancellableScope { tx.session.finish(tx, false, DbCallOptions()) }
+    }
+    public override suspend fun close() {
+        rollback()
+    }
+}

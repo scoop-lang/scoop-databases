@@ -1,0 +1,192 @@
+package scoop.db.surrealdb
+
+import scoop.asyncio.*
+import scoop.db.*
+import scoop.http.client.*
+import scoop.io.encoding.Base64
+import scoop.json.*
+import scoop.text.*
+import scoop.time.Duration
+import scoop.url.Url
+
+public enum SurrealAuth {
+    Anonymous
+    Basic(String, String)
+    Bearer(String)
+}
+
+public class SurrealException internal constructor(
+    operation: String,
+    message: String,
+    public val code: Long? = None,
+    public val statement: Long? = None
+) : DbException(operation, message)
+
+private fun authorization(auth: SurrealAuth): String? = when (auth) {
+    case Anonymous -> None
+    case Bearer(val token) -> Some("Bearer " + token)
+
+    case Basic(val name, val secret) -> {
+        if (':' in name) throw IllegalArgumentException(Some("invalid Basic username"))
+        Some("Basic " + Base64.Default.encode((name + ":" + secret).toByteArray()))
+    }
+}
+
+internal fun unwrapRpc(method: String, id: Long, response: JsonValue): JsonValue {
+    val error = response["error"]
+    when (error) {
+        case Some(val err) ->
+            throw SurrealException(
+                method, err["message"]?.asString() ?: Json.stringify(err),
+                err["code"]?.asLong()
+            )
+        case None -> Unit
+    }
+    // HTTP associates one response with each request. SurrealDB 2.x omits the id here.
+    if (response.containsKey("id") && response["id"]?.asLong() != Some(id))
+        throw SurrealException(method, "unexpected RPC response id")
+    return response["result"] ?: throw SurrealException(method, "missing RPC result")
+}
+
+internal fun statements(result: JsonValue): Array<JsonValue> {
+    val results = ArrayList<JsonValue>()
+    for (item in result.elements()) {
+        val value = item["result"] ?: throw SurrealException("query", "missing statement result")
+        if (item["status"]?.asString() != Some("OK")) {
+            val message = if (value.kind == JsonValueKind.String)
+                value.asString()
+            else
+                Json.stringify(value)
+            throw SurrealException("query", message, statement = Some(results.size))
+        }
+        results.add(value)
+    }
+    return results.toArray()
+}
+
+/** HTTP RPC client. The caller owns the client and its enclosing coroutine scope. */
+public class SurrealClient private constructor(
+    private val http: HttpClient,
+    private val endpoint: Url,
+    private val namespace: String,
+    private val database: String,
+    private val header: String?,
+    private val limit: Long
+) : Connection {
+    private var serial = 0L
+    private var busy = false
+    public override val isClosed: Boolean get() = http.isClosed
+
+    public companion object {
+        /** Use the complete endpoint including /rpc. Authentication is sent on every request. */
+        public suspend fun open(
+            scope: CoroutineScope,
+            endpoint: String,
+            namespace: String,
+            database: String,
+            auth: SurrealAuth = SurrealAuth.Anonymous,
+            timeout: Duration = Duration.seconds(30L),
+            maxBytes: Long = 16777216L
+        ): SurrealClient {
+            val url = Url.parse(endpoint)
+            val header = authorization(auth)
+            if (maxBytes <= 0L || timeout <= Duration.ZERO)
+                throw IllegalArgumentException(Some("invalid RPC limits"))
+            val config = httpClientConfig {
+                redirects { enabled = false }
+                retries { maxRetries = 0L }
+                timeouts { total = Some(timeout) }
+            }
+            return SurrealClient(
+                HttpClient.open(scope, config),
+                url,
+                namespace,
+                database,
+                header,
+                maxBytes
+            )
+        }
+    }
+
+    public suspend fun rpc(method: String, params: Array<JsonValue> = []): JsonValue {
+        if (isClosed) throw DbClosedException(method)
+        if (busy) throw DbBusyException(method)
+        busy = true
+        try {
+            serial += 1L
+            val id = serial
+            val payload = JsonValue
+                .fromObject(
+                    [
+                        ("id", JsonValue.fromLong(id)),
+                        ("method", JsonValue.fromString(method)),
+                        ("params", JsonValue.fromArray(params))
+                    ]
+                )
+            val ns = namespace
+            val db = database
+            val auth = header
+            val bodyLimit = limit
+            val request = httpRequest(endpoint) {
+                this.method = "POST"
+                this.body = RequestBody.fromJson(payload, JsonValue.Companion, bodyLimit)
+                fields {
+                    add("Accept", "application/json")
+                    add("Surreal-NS", ns)
+                    add("Surreal-DB", db)
+                    when (auth) {
+                        case Some(val value) -> add("Authorization", value)
+                        case None -> Unit
+                    }
+                }
+            }
+            return http
+                .withResponse(request) { response ->
+                    if (response.status < 200u || response.status >= 300u)
+                        throw SurrealException(
+                            method,
+                            f"HTTP ${response.status}",
+                            Some(response.status.toLong())
+                        )
+                    unwrapRpc(method, id, Json.parse(response.body.text(bodyLimit)))
+                }
+        } finally {
+            busy = false
+        }
+    }
+
+    public suspend fun version(): String = rpc("version").asString()
+    public suspend fun select(target: String): JsonValue = rpc(
+        "select",
+        [JsonValue.fromString(target)]
+    )
+    public suspend fun create(target: String, content: JsonValue): JsonValue = rpc(
+        "create",
+        [JsonValue.fromString(target), content]
+    )
+    public suspend fun update(target: String, content: JsonValue): JsonValue = rpc(
+        "update",
+        [JsonValue.fromString(target), content]
+    )
+    public suspend fun merge(target: String, changes: JsonValue): JsonValue = rpc(
+        "merge",
+        [JsonValue.fromString(target), changes]
+    )
+    public suspend fun delete(target: String): JsonValue = rpc(
+        "delete",
+        [JsonValue.fromString(target)]
+    )
+
+    /** The array is in statement order. Variables are separate from the SurrealQL text. */
+    public suspend fun query(text: String, variables: JsonValue = JsonValue.fromObject([])): Array<
+        JsonValue
+    > {
+        if (variables.kind != JsonValueKind.Object)
+            throw IllegalArgumentException(Some("expected variables object"))
+        return statements(rpc("query", [JsonValue.fromString(text), variables]))
+    }
+
+    public override suspend fun close() {
+        http.close()
+    }
+}

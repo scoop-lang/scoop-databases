@@ -1,0 +1,36 @@
+package scoop.db.sql.wire
+
+import scoop.db.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.wire.*
+
+/** Raised only after consuming the complete server error and restoring the next command boundary. */
+public class SqlServerException public constructor(
+    operation: String,
+    message: String,
+    public val sqlState: String,
+    public val number: Int? = None
+) : DbException(operation, message)
+
+public struct Prepared(val id: Long, val parameters: Array<SqlParameterInfo>)
+
+public enum Response {
+    Rows(RowSchema)
+    Update(Long?)
+}
+
+/** Driver operations on one ordered stream. A row response stays open until next returns None. */
+public interface SqlProtocol {
+    public val wire: Wire
+    public val inTransaction: Boolean
+    public val aborted: Boolean
+    public suspend fun prepare(sql: String): Prepared
+    public suspend fun execute(id: Long, arguments: Array<SqlParameter>): Response
+    public suspend fun next(): Array<RowValue>?
+    public suspend fun release(id: Long)
+    public suspend fun control(sql: String)
+    public suspend fun terminate()
+}
+
+public fun connectSql(protocol: SqlProtocol): TransactionalSqlConnection = Session(protocol)

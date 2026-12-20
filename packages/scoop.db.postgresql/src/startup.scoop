@@ -1,0 +1,140 @@
+package scoop.db.postgresql
+
+import scoop.bytes.*
+import scoop.crypto.*
+import scoop.db.*
+import scoop.db.sql.*
+import scoop.db.sql.wire.*
+import scoop.db.wire.*
+import scoop.text.*
+
+/** PostgreSQL v3. Supply a verified TLS configuration for non-local connections. */
+public class PostgresDataSource public constructor(
+    private val host: String,
+    private val database: String,
+    private val user: String,
+    private val password: String,
+    private val port: Int = 5432,
+    private val tls: WireTls? = None
+) : DataSource<TransactionalSqlConnection> {
+    public override suspend fun connect(options: DbCallOptions): TransactionalSqlConnection = Wire
+        .connect(host, port, options) { wire ->
+            when (tls) {
+                case Some(val config) -> {
+                    val request = ByteArrayBuilder()
+                    request.writeInt32(8, be)
+                    request.writeInt32(80877103, be)
+                    wire.send(request.toByteArray())
+                    checkWire(wire.read(1L)[0L].toInt() == 83, "PostgreSQL refused TLS")
+                    wire.startTls(config)
+                }
+
+                case None -> Unit
+            }
+            val start = ByteArrayBuilder()
+            start.writeInt32(196608, be)
+            start.cstring("user")
+            start.cstring(user)
+            start.cstring("database")
+            start.cstring(database)
+            start.cstring("client_encoding")
+            start.cstring("UTF8")
+            start.putByte(0)
+            val startup = ByteArrayBuilder()
+            startup.frame('\u0000', start)
+            wire.send(startup.toByteArray())
+            authenticate(wire)
+            connectSql(Postgres(wire))
+        }
+
+    private suspend fun authenticate(wire: Wire) {
+        var auth: Scram? = None
+        var proof: ScramProof? = None
+        var verified = false
+        var accepted = false
+        while (true) {
+            val packet = wire.packet()
+            val data = packet.data
+            when (packet.tag) {
+                'E' -> throw pgError(data)
+
+                'Z' -> {
+                    checkWire(accepted && data.byte() == 73, "invalid PostgreSQL startup")
+                    return
+                }
+
+                'S', 'K', 'N' -> Unit
+
+                'R' -> {
+                    val payload = ByteArrayBuilder()
+                    when (data.readInt32(be)) {
+                        0 -> {
+                            when (auth) {
+                                case Some(_) ->
+                                    checkWire(verified, "missing SCRAM server signature")
+                                case None -> Unit
+                            }
+                            accepted = true
+                            continue
+                        }
+
+                        3 -> {
+                            when (tls) {
+                                case None ->
+                                    throw ProtocolException("cleartext authentication requires TLS")
+                                case Some(_) -> payload.cstring(password)
+                            }
+                        }
+
+                        5 -> {
+                            val md5 = DigestAlgorithm.Md5
+                            val inner = digest(md5, (password + user).toByteArray()).toHexString()
+                            val challenge = ByteArrayBuilder()
+                                .append(inner.toByteArray())
+                                .append(data.readBytes(4L))
+                            payload
+                                .cstring("md5" + digest(md5, challenge.toByteArray()).toHexString())
+                        }
+
+                        10 -> {
+                            var found = false
+                            while (data.remaining > 0L) {
+                                if (data.cstring() == "SCRAM-SHA-256") found = true
+                            }
+                            checkWire(found, "server does not offer SCRAM-SHA-256")
+                            val client = Scram("")
+                            auth = Some(client)
+                            payload.cstring("SCRAM-SHA-256")
+                            payload.writeInt32(client.first.byteLength.toInt(), be)
+                            payload.append(client.first.toByteArray())
+                        }
+
+                        11 -> {
+                            val client = auth ?:
+                                throw ProtocolException("unexpected SASL challenge")
+                            val response = client
+                                .respond(String.fromUtf8(data.readBytes(data.remaining)), password)
+                            proof = Some(response)
+                            payload.append(response.reply.toByteArray())
+                        }
+
+                        12 -> {
+                            val response = proof ?: throw ProtocolException("unexpected SASL final")
+                            response.verify(String.fromUtf8(data.readBytes(data.remaining)))
+                            verified = true
+                            continue
+                        }
+
+                        else ->
+                            throw ProtocolException("unsupported PostgreSQL authentication method")
+                    }
+                    val reply = ByteArrayBuilder()
+                    reply.frame('p', payload)
+                    wire.send(reply.toByteArray())
+                }
+
+                else -> throw ProtocolException("unexpected PostgreSQL startup message")
+            }
+        }
+    }
+}

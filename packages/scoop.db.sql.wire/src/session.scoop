@@ -1,0 +1,205 @@
+package scoop.db.sql.wire
+
+import scoop.db.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.wire.*
+import scoop.text.contains
+
+private fun <T> present(value: T?): Boolean = when (value) {
+    case Some(_) -> true
+    case None -> false
+}
+
+internal class Session(val protocol: SqlProtocol) : TransactionalSqlConnection {
+    private var busy = false
+    private var transaction: Tx? = None
+    private var active: Rows? = None
+    private val statements = ArrayList<PreparedStatement>()
+
+    public override val isClosed: Boolean get() = protocol.wire.isClosed
+
+    private fun requireOwner(owner: Tx?, name: String) {
+        if (isClosed || owner?.finished == Some(true)) throw DbClosedException(name)
+        when (transaction) {
+            case None -> if (present(owner)) throw DbClosedException(name)
+            case Some(val tx) -> if (!present(owner) || owner!! !== tx) throw DbBusyException(name)
+        }
+    }
+
+    private suspend fun <T> call(name: String, options: DbCallOptions, block: suspend () -> T): T {
+        if (isClosed) throw DbClosedException(name)
+        if (busy) throw DbBusyException(name)
+        busy = true
+        try {
+            return timed(name, options) {
+                try {
+                    block()
+                } catch (error: SqlServerException) {
+                    // An aborted PostgreSQL transaction still accepts ROLLBACK. A lost
+                    // transaction or a failed rollback cannot safely return to the caller.
+                    if (name == "ROLLBACK" || (present(transaction) && !protocol.inTransaction)) {
+                        protocol.wire.fail(error)
+                    }
+                    throw error
+                } catch (error: Throwable) {
+                    protocol.wire.fail(error)
+                }
+            }
+        } finally {
+            busy = false
+        }
+    }
+
+    private fun checkBoundary() {
+        checkWire(
+            protocol.inTransaction == present(transaction),
+            "transaction changed outside managed session"
+        )
+    }
+
+    public override suspend fun prepare(sql: String, options: DbCallOptions): Statement =
+        prepareFor(None, sql, options)
+
+    suspend fun prepareFor(owner: Tx?, sql: String, options: DbCallOptions): Statement {
+        requireOwner(owner, "prepare")
+        if (present(active)) throw DbBusyException("prepare")
+        if ('\u0000' in sql) throw IllegalArgumentException(Some("NUL in SQL text"))
+        return call<Statement>("prepare", options) {
+            val statement = PreparedStatement(this, owner, protocol.prepare(sql))
+            statements.add(statement)
+            statement
+        }
+    }
+
+    suspend fun execute(
+        statement: PreparedStatement,
+        args: SqlArguments,
+        options: DbCallOptions
+    ): SqlResult {
+        requireOwner(statement.owner, "execute")
+        if (present(active) || busy) throw DbBusyException("execute")
+        val values = args.resolve(statement.parameters)
+        for (value in values) {
+            if (value.nativeTypeName != None)
+                throw IllegalArgumentException(Some("use SQL casts for type hints"))
+        }
+        return call("execute", options) {
+            when (protocol.execute(statement.plan.id, values)) {
+                case Response.Update(val count) -> {
+                    checkBoundary()
+                    SqlResult.Update(UpdateResult(count))
+                }
+
+                case Response.Rows(val schema) -> {
+                    val rows = Rows(this, statement, schema)
+                    active = Some(rows)
+                    SqlResult.Rows(rows)
+                }
+            }
+        }
+    }
+
+    suspend fun read(result: Rows, options: DbCallOptions): Row? = call<Row?>("next", options) {
+        try {
+            when (protocol.next()) {
+                case Some(val values) -> Some(Row.fromValues(result.schema, values))
+
+                case None -> {
+                    result.ended = true
+                    active = None
+                    checkBoundary()
+                    None
+                }
+            }
+        } catch (error: Throwable) {
+            active = None
+            result.closed = true
+            throw error
+        }
+    }
+
+    private suspend fun drain() {
+        val rows = active ?: return
+        try {
+            while (present(protocol.next())) {
+                Unit
+            }
+            checkBoundary()
+        } finally {
+            rows.closed = true
+            active = None
+        }
+    }
+
+    suspend fun closeRows() {
+        call("close result", DbCallOptions()) { drain() }
+    }
+
+    private suspend fun releaseStatement(statement: PreparedStatement) {
+        protocol.release(statement.plan.id)
+        statement.closed = true
+        for (i in 0L..<statements.size) {
+            if (statements[i] === statement) {
+                statements.removeAt(i)
+                break
+            }
+        }
+    }
+
+    suspend fun release(statement: PreparedStatement) {
+        if (present(active) && active!!.statement !== statement)
+            throw DbBusyException("close statement")
+        call("close statement", DbCallOptions()) {
+            drain()
+            releaseStatement(statement)
+        }
+    }
+
+    public override suspend fun beginTransaction(options: DbCallOptions): SqlTransaction {
+        requireOwner(None, "begin")
+        if (present(active)) throw DbBusyException("begin")
+        return call<SqlTransaction>("begin", options) {
+            protocol.control("BEGIN")
+            checkWire(protocol.inTransaction, "server did not enter transaction")
+            val tx = Tx(this)
+            transaction = Some(tx)
+            tx
+        }
+    }
+
+    suspend fun finish(tx: Tx, commit: Boolean, options: DbCallOptions) {
+        val sql = if (commit) "COMMIT" else "ROLLBACK"
+        requireOwner(Some(tx), sql)
+        if (commit && present(active)) throw DbBusyException(sql)
+        if (commit && protocol.aborted) throw DbException(sql, "transaction requires rollback")
+        call(sql, options) {
+            if (!commit) drain()
+            protocol.control(sql)
+            checkWire(!protocol.inTransaction, "server did not end transaction")
+            tx.status = if (commit)
+                SqlTransactionState.Committed
+            else
+                SqlTransactionState.RolledBack
+            transaction = None
+            for (statement in statements.toArray()) {
+                if (present(statement.owner) && statement.owner!! === tx)
+                    releaseStatement(statement)
+            }
+        }
+    }
+
+    public override suspend fun close() {
+        if (isClosed) return
+        try {
+            if (!busy && present(transaction)) transaction!!.rollback()
+            if (!busy && !present(active)) {
+                val backend = protocol
+                busy = true
+                nonCancellableScope { backend.terminate() }
+            }
+        } finally {
+            protocol.wire.close()
+        }
+    }
+}

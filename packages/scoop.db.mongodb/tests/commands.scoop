@@ -1,0 +1,23 @@
+package scoop.db.mongodb
+
+import scoop.test.*
+
+@Test
+private class MongoCommandTests {
+    @Test
+    fun `write concern and command errors retain MongoDB codes`() {
+        val failure = Document([("code", Bson.Int32(64)), ("errmsg", Bson.Text("write concern"))])
+        val error = assertFailsWith<MongoException> {
+            checkReply(
+                "insert",
+                Document([("ok", Bson.Real(1.0)), ("writeConcernError", Bson.Object(failure))])
+            )
+        }
+        assertEquals(Some(64L), error.code)
+        assertEquals(Some("write concern"), error.message)
+        val bad = assertFailsWith<MongoException> {
+            checkReply("find", Document([("ok", Bson.Int32(0)), ("code", Bson.Int32(13))]))
+        }
+        assertEquals(Some(13L), bad.code)
+    }
+}

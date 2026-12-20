@@ -1,0 +1,79 @@
+package scoop.db.mongodb
+
+import scoop.db.wire.*
+
+/** Ordered BSON members. Field name lookup returns None for an absent field and Some(Null) for null. */
+public class Document public constructor(public val fields: Array<(String, Bson)> = []) {
+    public operator fun get(name: String): Bson? {
+        for ((key, value) in fields) {
+            if (key == name) return Some(value)
+        }
+        return None
+    }
+
+    public fun require(name: String): Bson = this[name] ?:
+        throw ProtocolException("missing field " + name)
+    public fun encode(): Array<Byte> = encodeDocument(this, 1)
+
+    public companion object {
+        public fun decode(bytes: Array<Byte>): Document = decodeDocument(bytes)
+    }
+}
+
+/** BSON dates are Unix milliseconds. Timestamp and decimal128 preserve the wire representation. */
+public enum Bson {
+    Null
+    Bool(Boolean)
+    Int32(Int)
+    Int64(Long)
+    Real(Double)
+    Text(String)
+    Object(Document)
+    Values(Array<Bson>)
+    Binary(Array<Byte>, Int)
+    ObjectId(Array<Byte>)
+    DateTime(Long)
+    Timestamp(ULong)
+    Regex(String, String)
+    Decimal128(Array<Byte>)
+    MinKey
+    MaxKey
+    Undefined
+    JavaScript(String)
+    Symbol(String)
+    DbPointer(String, Array<Byte>)
+    CodeWithScope(String, Document)
+}
+
+public fun Bson.document(): Document = when (this) {
+    case Object(val doc) -> doc
+    else -> throw ProtocolException("expected BSON document")
+}
+
+public fun Bson.array(): Array<Bson> = when (this) {
+    case Values(val items) -> items
+    else -> throw ProtocolException("expected BSON array")
+}
+
+public fun Bson.longValue(): Long = when (this) {
+    case Int32(val n) -> n.toLong()
+    case Int64(val n) -> n
+    else -> throw ProtocolException("expected BSON integer")
+}
+
+public fun Bson.stringValue(): String = when (this) {
+    case Text(val s) -> s
+    else -> throw ProtocolException("expected BSON string")
+}
+
+public fun Bson.booleanValue(): Boolean = when (this) {
+    case Bool(val b) -> b
+    else -> throw ProtocolException("expected BSON boolean")
+}
+
+public fun Bson.bytes(): Array<Byte> = when (this) {
+    case Binary(val bytes, _) -> bytes
+    case ObjectId(val bytes) -> bytes
+    case Decimal128(val bytes) -> bytes
+    else -> throw ProtocolException("expected BSON bytes")
+}

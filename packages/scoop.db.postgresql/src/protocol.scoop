@@ -1,0 +1,173 @@
+package scoop.db.postgresql
+
+import scoop.bytes.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.sql.wire.*
+import scoop.db.wire.*
+
+internal class Postgres(public override val wire: Wire) : SqlProtocol {
+    private var serial = 0L
+    private var state = 73
+    private var types: Array<Int> = []
+    public override val inTransaction: Boolean get() = state != 73
+    public override val aborted: Boolean get() = state == 69
+
+    public override suspend fun terminate() {
+        val out = ByteArrayBuilder()
+        out.frame('X')
+        wire.send(out.toByteArray())
+    }
+
+    private fun ready(data: ByteArrayReader) {
+        state = data.byte()
+        checkWire(state == 73 || state == 84 || state == 69, "bad ReadyForQuery")
+    }
+
+    // Every extended exchange ends in Sync. Drain ErrorResponse up to ReadyForQuery.
+    private suspend fun receive(): Message {
+        while (true) {
+            val msg = wire.packet()
+            when (msg.tag) {
+                'S', 'N', 'A' -> continue
+
+                'E' -> {
+                    val error = pgError(msg.data)
+                    while (true) {
+                        val end = wire.packet()
+                        if (end.tag == 'Z') {
+                            ready(end.data)
+                            throw error
+                        }
+                    }
+                }
+
+                'Z' -> ready(msg.data)
+                else -> Unit
+            }
+            return msg
+        }
+    }
+
+    private suspend fun expect(tag: Char): ByteArrayReader {
+        val msg = receive()
+        checkWire(msg.tag == tag, f"expected ${tag}, received ${msg.tag}")
+        return msg.data
+    }
+
+    private suspend fun sync(out: ByteArrayBuilder) {
+        out.frame('S')
+        wire.send(out.toByteArray())
+    }
+
+    public override suspend fun prepare(sql: String): Prepared {
+        serial += 1L
+        val name = serial.toString()
+        val parse = ByteArrayBuilder()
+        parse.cstring(name)
+        parse.cstring(sql)
+        parse.writeInt16(0, be)
+        val describe = ByteArrayBuilder()
+        describe.putByte(83)
+        describe.cstring(name)
+        val out = ByteArrayBuilder()
+        out.frame('P', parse)
+        out.frame('D', describe)
+        sync(out)
+        expect('1')
+        val params = expect('t')
+        val count = params.readUInt16(be).toLong()
+        checkWire(params.remaining == count * 4L, "invalid parameter description")
+        val desc = receive()
+        checkWire(desc.tag == 'n' || desc.tag == 'T', "invalid statement description")
+        expect('Z')
+        return Prepared(
+            serial,
+            Array<SqlParameterInfo>(count) { i ->
+                SqlParameterInfo(i, Some("$" + (i + 1L).toString()))
+            }
+        )
+    }
+
+    public override suspend fun release(id: Long) {
+        val body = ByteArrayBuilder()
+        body.putByte(83)
+        body.cstring(id.toString())
+        val out = ByteArrayBuilder()
+        out.frame('C', body)
+        sync(out)
+        expect('3')
+        expect('Z')
+    }
+
+    public override suspend fun control(sql: String) {
+        val body = ByteArrayBuilder()
+        body.cstring(sql)
+        val out = ByteArrayBuilder()
+        out.frame('Q', body)
+        wire.send(out.toByteArray())
+        val tag = expect('C').cstring()
+        expect('Z')
+        checkWire(tag == sql, "unexpected transaction outcome " + tag)
+    }
+
+    public override suspend fun execute(id: Long, arguments: Array<SqlParameter>): Response {
+        val out = ByteArrayBuilder()
+        out.frame('B', bind(id.toString(), arguments))
+        val describe = ByteArrayBuilder()
+        describe.putByte(80)
+        describe.cstring("")
+        out.frame('D', describe)
+        val execute = ByteArrayBuilder()
+        execute.cstring("")
+        execute.writeInt32(0, be)
+        out.frame('E', execute)
+        sync(out)
+        expect('2')
+        val desc = receive()
+        if (desc.tag == 'n') {
+            val completion = receive()
+            checkWire(completion.tag == 'C' || completion.tag == 'I', "expected command completion")
+            val count = if (completion.tag == 'C') affected(completion.data.cstring()) else None
+            expect('Z')
+            return Response.Update(count)
+        }
+        checkWire(desc.tag == 'T', "expected PostgreSQL RowDescription")
+        val columns = ArrayList<Column>()
+        val ids = ArrayList<Int>()
+        val data = desc.data
+        val count = data.readUInt16(be).toLong()
+        for (_i in 0L..<count) {
+            val name = data.cstring()
+            data.skip(6L)
+            val oid = data.readInt32(be)
+            data.skip(6L)
+            checkWire(data.readInt16(be) == 0, "unexpected binary result")
+            columns.add(Column(name, Some(oid.toUInt().toString())))
+            ids.add(oid)
+        }
+        types = ids.toArray()
+        return Response.Rows(RowSchema.fromColumns(columns))
+    }
+
+    public override suspend fun next(): Array<RowValue>? {
+        val packet = receive()
+        if (packet.tag == 'C') {
+            expect('Z')
+            return None
+        }
+        checkWire(packet.tag == 'D', "expected PostgreSQL DataRow")
+        val data = packet.data
+        checkWire(data.readUInt16(be).toLong() == types.size, "invalid row width")
+        val values = ArrayList<RowValue>()
+        for (oid in types) {
+            val length = data.readInt32(be)
+            if (length == -1)
+                values.add(RowValue.Null)
+            else
+                values.add(decode(oid, String.fromUtf8(data.readBytes(length.toLong()))))
+        }
+        checkWire(data.remaining == 0L, "extra DataRow bytes")
+        return Some(values.toArray())
+    }
+}

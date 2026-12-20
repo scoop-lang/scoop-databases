@@ -1,0 +1,127 @@
+package scoop.db.mysql
+
+import scoop.bytes.*
+import scoop.crypto.*
+import scoop.db.*
+import scoop.db.sql.*
+import scoop.db.sql.wire.*
+import scoop.db.wire.*
+
+internal fun scramble(plugin: String, password: String, nonce: Array<Byte>): Array<Byte> {
+    val algorithm = when (plugin) {
+        "caching_sha2_password" -> DigestAlgorithm.Sha256
+        "mysql_native_password" -> DigestAlgorithm.Sha1
+        else -> throw ProtocolException("unsupported MySQL authentication plugin " + plugin)
+    }
+    if (password.byteLength == 0L) return []
+    val first = digest(algorithm, password.toByteArray())
+    val second = digest(algorithm, first)
+    val seed = ByteArrayBuilder()
+    if (algorithm == DigestAlgorithm.Sha256)
+        seed.append(second).append(nonce)
+    else
+        seed.append(nonce).append(second)
+    val mask = digest(algorithm, seed.toByteArray())
+    return Array<Byte>(first.size) { i -> first[i] xor mask[i] }
+}
+
+/** MySQL protocol 4.1. Full caching_sha2_password authentication requires verified TLS. */
+public class MySqlDataSource public constructor(
+    private val host: String,
+    private val database: String,
+    private val user: String,
+    private val password: String,
+    private val port: Int = 3306,
+    private val tls: WireTls? = None
+) : DataSource<TransactionalSqlConnection> {
+    public override suspend fun connect(options: DbCallOptions): TransactionalSqlConnection = Wire
+        .connect(host, port, options) { wire ->
+            val packets = Packets(wire)
+            login(packets)
+            connectSql(MySql(packets))
+        }
+
+    private suspend fun login(packets: Packets) {
+        val hello = packets.receive()
+        checkWire(hello.byte() == 10, "expected MySQL HandshakeV10")
+        hello.cstring()
+        hello.skip(4L)
+        val seed = ByteArrayBuilder().append(hello.readBytes(8L))
+        hello.skip(1L)
+        val low = hello.u16()
+        hello.skip(3L)
+        val capabilities = low or (hello.u16() shl 16)
+        val authLength = hello.byte()
+        hello.skip(10L)
+        checkWire(
+            authLength == 21 && (capabilities and 0x88200) == 0x88200,
+            "invalid MySQL handshake"
+        )
+        seed.append(hello.readBytes(12L))
+        hello.skip(1L)
+        var plugin = hello.cstring()
+        val response = scramble(plugin, password, seed.toByteArray())
+        // LONG_PASSWORD, LONG_FLAG, CONNECT_WITH_DB, PROTOCOL_41, TRANSACTIONS,
+        // SECURE_CONNECTION, PLUGIN_AUTH. Do not request local files or multiple statements.
+        var flags = 0x8a20d
+        val secure = when (tls) {
+            case Some(_) -> true
+            case None -> false
+        }
+        if (secure) flags = flags or 0x800
+        checkWire((flags and capabilities) == flags, "missing required MySQL capability")
+        val login = ByteArrayBuilder()
+        login.writeInt32(flags, le)
+        login.writeInt32(67108864, le)
+        login.putByte(45)
+        login.append(Array<Byte>(23L) { _ -> 0 })
+        when (tls) {
+            case Some(val config) -> {
+                packets.send(login.toByteArray())
+                packets.wire.startTls(config)
+            }
+
+            case None -> Unit
+        }
+        login.cstring(user)
+        login.sized(response)
+        login.cstring(database)
+        login.cstring(plugin)
+        packets.send(login.toByteArray())
+        var switched = false
+        while (true) {
+            val reply = packets.receive()
+            when (reply.byte()) {
+                0 -> return
+
+                254 -> {
+                    checkWire(!switched, "repeated MySQL AuthSwitchRequest")
+                    switched = true
+                    plugin = reply.cstring()
+                    packets.send(scramble(plugin, password, reply.readBytes(20L)))
+                }
+
+                1 -> {
+                    checkWire(
+                        plugin == "caching_sha2_password",
+                        "unexpected MySQL authentication data"
+                    )
+                    when (reply.byte()) {
+                        3 -> continue
+
+                        4 -> {
+                            checkWire(secure, "MySQL full authentication requires verified TLS")
+                            val full = ByteArrayBuilder()
+                            full.cstring(password)
+                            packets.send(full.toByteArray())
+                        }
+
+                        else -> throw ProtocolException("unexpected caching_sha2_password response")
+                    }
+                }
+
+                else -> throw ProtocolException("invalid MySQL login response")
+            }
+        }
+    }
+}

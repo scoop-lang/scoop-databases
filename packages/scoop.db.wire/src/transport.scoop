@@ -1,0 +1,152 @@
+package scoop.db.wire
+
+import scoop.asyncio.*
+import scoop.bytes.*
+import scoop.db.*
+import scoop.platform.io.UnexpectedEofException
+import scoop.platform.memory.NativeByteBuffer
+import scoop.platform.system.OsString
+import scoop.text.*
+import scoop.time.Duration
+import scoop.tls.*
+import scoop.tls.asyncio.AsyncTlsStream
+
+/** Borrow the context for a verified handshake. The transport never falls back to plaintext. */
+public struct WireTls(val context: TlsClientContext, val peer: TlsPeerName)
+
+public class ProtocolException public constructor(message: String) :
+    DbException("protocol", message)
+
+public fun checkWire(valid: Boolean, message: String) {
+    if (!valid) throw ProtocolException(message)
+}
+
+public fun ByteArrayBuilder.putByte(value: Int) {
+    writeInt8(value.toByte())
+}
+
+public fun ByteArrayBuilder.cstring(value: String) {
+    if ('\u0000' in value) throw IllegalArgumentException(Some("NUL in protocol string"))
+    append(value.toByteArray())
+    putByte(0)
+}
+
+public fun ByteArrayReader.byte(): Int = readUInt8().toInt()
+
+public fun ByteArrayReader.cstring(): String {
+    val start = position
+    while (remaining > 0L) {
+        if (byte() == 0) {
+            val count = position - start - 1L
+            seek(start)
+            val text = String.fromUtf8(readBytes(count))
+            skip(1L)
+            return text
+        }
+    }
+    throw ProtocolException("unterminated protocol string")
+}
+
+private class Alarm {
+    var failure: Throwable? = None
+}
+
+/** Cancel only the current operation. The parent job remains usable after a timeout. */
+public suspend fun <T> timed(operation: String, options: DbCallOptions, block: suspend () -> T): T {
+    ensureActive()
+    val delay = options.timeout ?: return block()
+    if (delay < Duration.ZERO) throw IllegalArgumentException(Some("negative timeout"))
+    if (delay == Duration.ZERO) throw DbTimeoutException(operation)
+    val alarm = Alarm()
+    try {
+        return coroutineScope {
+            val task = this.job
+            val timer = currentEventLoop()
+                .schedule(delay) { error ->
+                    alarm.failure = Some(error ?: DbTimeoutException(operation))
+                    task.cancel()
+                }
+            try {
+                block()
+            } finally {
+                timer.dispose()
+            }
+        }
+    } catch (error: CancellationException) {
+        throw (alarm.failure ?: error)
+    }
+}
+
+/** Owned transport. Read exactly the requested bytes, including across short TCP reads. */
+public class Wire private constructor(private val tcp: AsyncTcpStream) : AsyncCloseable {
+    private val input = NativeByteBuffer.allocate(16384L)
+    private var stream: AsyncByteStream = tcp
+    private var owner: AsyncCloseable = tcp
+    private var closed = false
+    public val isClosed: Boolean get() = closed
+
+    public companion object {
+        public suspend fun <T> connect(
+            host: String,
+            port: Int,
+            options: DbCallOptions,
+            handshake: suspend (Wire) -> T
+        ): T = timed("connect", options) {
+            val wire = Wire(currentEventLoop().connectTcp(OsString.fromString(host), port))
+            try {
+                handshake(wire)
+            } catch (error: Throwable) {
+                wire.fail(error)
+            }
+        }
+    }
+
+    public suspend fun startTls(tls: WireTls) {
+        checkWire(input.readableBytes == 0L, "unexpected data before TLS handshake")
+        val secured = AsyncTlsStream.takeOwnershipAsClient(tcp, tls.context, tls.peer)
+        stream = secured
+        owner = secured
+    }
+
+    public suspend fun read(count: Long): Array<Byte> {
+        checkWire(count >= 0L && count <= 67108864L, "invalid frame length")
+        // Keep any coalesced packet suffix for the next frame.
+        if (input.readableBytes < count) {
+            input.compact()
+            input.ensureWritable(count - input.readableBytes)
+            while (input.readableBytes < count) {
+                if (stream.readInto(input) == 0L) throw UnexpectedEofException()
+            }
+        }
+        return input.readBytes(count)
+    }
+
+    public suspend fun send(bytes: Array<Byte>) {
+        NativeByteBuffer
+            .allocate(bytes.size)
+            .use suspend { buffer ->
+                buffer.writeBytes(bytes)
+                stream.writeFully(buffer)
+                stream.flush()
+            }
+    }
+
+    public suspend fun fail(error: Throwable): Nothing {
+        try {
+            close()
+        } catch (cleanup: Throwable) {
+            throw ResourceUseException(error, cleanup)
+        }
+        throw error
+    }
+
+    public override suspend fun close() {
+        closed = true
+        val resource = owner
+        try {
+            nonCancellableScope { resource.close() }
+        } finally {
+            input.close()
+        }
+    }
+}

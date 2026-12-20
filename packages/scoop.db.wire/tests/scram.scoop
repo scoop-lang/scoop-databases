@@ -1,0 +1,30 @@
+package scoop.db.wire
+
+import scoop.test.*
+import scoop.bytes.*
+
+@Test
+private class AuthTests {
+    @Test
+    fun `RFC 7677 section 3 authenticates both peers`() {
+        val auth = Scram("user", "rOprNGfwEbeRWgbNEkqO")
+        val r = "r=rOprNGfwEbeRWgbNEkqO%hvYDpWUa2RaTCAfuxFIlj)hNlF$k0"
+        val proof = auth.respond(r + ",s=W22ZaJ0SNY7soEsUEjb6gQ==,i=4096", "pencil")
+        assertEquals("c=biws," + r + ",p=dHzbZapWIk4jUhN+Ute9ytag9zjfMHgsqmmiz7AndVQ=", proof.reply)
+        proof.verify("v=6rriTRBi23WpRR/wtup+mMhUZUn/dB5nLTJRsjl95G4=")
+        assertFailsWith<ProtocolException> { proof.verify("v=YWJj") }
+    }
+    @Test
+    fun `SCRAM rejects an unrelated nonce`() {
+        val auth = Scram("a=b,c", "nonce")
+        assertEquals("n,,n=a=3Db=2Cc,r=nonce", auth.first)
+        assertFailsWith<ProtocolException> { auth.respond("r=wrong,s=YWJj,i=4096", "p") }
+    }
+    @Test
+    fun `C strings use UTF-8 byte offsets and require a terminator`() {
+        val reader = ByteArrayReader("茶\u0000x".toByteArray())
+        assertEquals("茶", reader.cstring())
+        assertFailsWith<ProtocolException> { reader.cstring() }
+        assertFailsWith<IllegalArgumentException> { ByteArrayBuilder().cstring("x\u0000y") }
+    }
+}

@@ -1,0 +1,191 @@
+package scoop.db.mongodb
+
+import scoop.bytes.*
+import scoop.db.*
+import scoop.db.wire.*
+
+public struct MongoCredentials(
+    val user: String,
+    val password: String,
+    val authDatabase: String = "admin"
+)
+
+public class MongoException internal constructor(
+    operation: String,
+    message: String,
+    public val code: Long?,
+    public val details: Document
+) : DbException(operation, message)
+
+public class MongoDataSource public constructor(
+    private val host: String,
+    private val database: String,
+    private val credentials: MongoCredentials? = None,
+    private val port: Int = 27017,
+    private val tls: WireTls? = None
+) : DataSource<MongoClient> {
+    public override suspend fun connect(options: DbCallOptions): MongoClient = Wire
+        .connect(host, port, options) { wire ->
+            when (tls) {
+                case Some(val config) -> wire.startTls(config)
+                case None -> Unit
+            }
+            val client = MongoClient(wire, database)
+            val hello = client.exchange("admin", Document([("hello", Bson.Int32(1))]))
+            checkWire(
+                hello.require("maxWireVersion").longValue() >= 6L,
+                "server requires legacy MongoDB opcodes"
+            )
+            when (credentials) {
+                case Some(val login) -> client.authenticate(login)
+                case None -> Unit
+            }
+            client
+        }
+}
+
+private fun serverError(name: String, error: Document): Nothing = throw MongoException(
+    name,
+    error["errmsg"]?.stringValue() ?: "MongoDB command failed",
+    error["code"]?.longValue(),
+    error
+)
+
+internal fun checkReply(name: String, reply: Document) {
+    val status = reply.require("ok")
+    val ok = when (status) {
+        case Bson.Real(val n) -> n == 1.0
+        else -> status.longValue() == 1L
+    }
+    if (!ok) serverError(name, reply)
+    when (reply["writeErrors"]) {
+        case Some(val errors) ->
+            if (errors.array().size > 0L) serverError(name, errors.array()[0L].document())
+        case None -> Unit
+    }
+    when (reply["writeConcernError"]) {
+        case Some(val error) -> serverError(name, error.document())
+        case None -> Unit
+    }
+}
+
+/** One direct OP_MSG connection. Commands never retry after a disconnect. */
+public class MongoClient internal constructor(private val wire: Wire, public val database: String) :
+    Connection {
+    private var requestId = 0
+    private var busy = false
+    private var closing = false
+    internal val cursors = ArrayList<Cursor>()
+    public override val isClosed: Boolean get() = closing || wire.isClosed
+
+    public fun collection(name: String): MongoCollection = MongoCollection(this, name)
+
+    public suspend fun command(body: Document, options: DbCallOptions = DbCallOptions()): Document {
+        if (isClosed) throw DbClosedException("command")
+        if (busy) throw DbBusyException("command")
+        busy = true
+        try {
+            return timed("command", options) { exchange(database, body) }
+        } finally {
+            busy = false
+        }
+    }
+
+    internal suspend fun exchange(db: String, body: Document): Document {
+        if (body.fields.size == 0L) throw IllegalArgumentException(Some("empty MongoDB command"))
+        val fields = ArrayList<(String, Bson)>()
+        for (entry in body.fields) {
+            if (entry._1 == "$db") throw IllegalArgumentException(Some("database already selected"))
+            fields.add(entry)
+        }
+        fields.add(("$db", Bson.Text(db)))
+        val document = Document(fields.toArray()).encode()
+        requestId += 1
+        val out = ByteArrayBuilder()
+        out.writeInt32(21 + document.size.toInt(), le)
+        out.writeInt32(requestId, le)
+        out.writeInt32(0, le)
+        out.writeInt32(2013, le)
+        out.writeInt32(0, le)
+        out.putByte(0)
+        out.append(document)
+        val reply = try {
+            wire.send(out.toByteArray())
+            val header = ByteArrayReader(wire.read(21L))
+            val length = header.readInt32(le).toLong()
+            header.skip(4L)
+            checkWire(header.readInt32(le) == requestId, "mismatched MongoDB responseTo")
+            checkWire(header.readInt32(le) == 2013, "expected MongoDB OP_MSG")
+            checkWire(
+                (header.readInt32(le) and 65535) == 0 && header.byte() == 0,
+                "unsupported MongoDB reply flags or section"
+            )
+            checkWire(length >= 26L && length <= 48000000L, "invalid OP_MSG length")
+            Document.decode(wire.read(length - 21L))
+        } catch (error: Throwable) {
+            cursors.clear()
+            wire.fail(error)
+        }
+        checkReply(body.fields[0L]._1, reply)
+        return reply
+    }
+
+    internal suspend fun authenticate(login: MongoCredentials) {
+        val scram = Scram(login.user)
+        val first = exchange(
+            login.authDatabase,
+            Document(
+                [
+                    ("saslStart", Bson.Int32(1)),
+                    ("mechanism", Bson.Text("SCRAM-SHA-256")),
+                    ("payload", Bson.Binary(scram.first.toByteArray(), 0)),
+                    ("options", Bson.Object(Document([("skipEmptyExchange", Bson.Bool(true))])))
+                ]
+            )
+        )
+        val conversation = first.require("conversationId")
+        val challenge = String.fromUtf8(first.require("payload").bytes())
+        val proof = scram.respond(challenge, login.password)
+        val last = continuation(login.authDatabase, conversation, proof.reply)
+        proof.verify(String.fromUtf8(last.require("payload").bytes()))
+        if (!last.require("done").booleanValue()) {
+            val end = continuation(login.authDatabase, conversation, "")
+            checkWire(end.require("done").booleanValue(), "incomplete MongoDB authentication")
+        }
+    }
+
+    private suspend fun continuation(db: String, id: Bson, payload: String): Document {
+        val response = exchange(
+            db,
+            Document(
+                [
+                    ("saslContinue", Bson.Int32(1)),
+                    ("conversationId", id),
+                    ("payload", Bson.Binary(payload.toByteArray(), 0))
+                ]
+            )
+        )
+        checkWire(
+            response.require("conversationId").longValue() == id.longValue(),
+            "unexpected SASL conversation"
+        )
+        return response
+    }
+
+    public override suspend fun close() {
+        if (isClosed) return
+        closing = true
+        val connection = this
+        try {
+            if (!busy)
+                nonCancellableScope {
+                    for (cursor in connection.cursors.toArray()) {
+                        connection.exchange(connection.database, cursor.killRequest())
+                    }
+                }
+        } finally {
+            cursors.clear()
+            wire.close()
+        }
+    }
+}

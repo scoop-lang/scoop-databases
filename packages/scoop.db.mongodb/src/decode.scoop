@@ -1,0 +1,101 @@
+package scoop.db.mongodb
+
+import scoop.bytes.*
+import scoop.db.wire.*
+
+internal fun decodeDocument(bytes: Array<Byte>): Document {
+    val input = ByteArrayReader(bytes)
+    try {
+        val doc = input.document(1)
+        checkWire(input.remaining == 0L, "extra data following BSON document")
+        return doc
+    } catch (_error: IndexOutOfBoundsException) {
+        throw ProtocolException("truncated BSON value")
+    }
+}
+
+private fun ByteArrayReader.document(depth: Int): Document {
+    checkWire(depth <= 100, "too many BSON nesting levels")
+    val length = readInt32(le).toLong()
+    checkWire(
+        length >= 5L && length <= 16777216L && length - 4L <= remaining,
+        "invalid BSON document length"
+    )
+    val end = position + length - 5L
+    val fields = ArrayList<(String, Bson)>()
+    while (position < end) {
+        val tag = byte()
+        val key = cstring()
+        fields.add((key, value(tag, depth)))
+    }
+    checkWire(position == end && byte() == 0, "bad BSON document terminator")
+    return Document(fields.toArray())
+}
+
+private fun ByteArrayReader.string(): String {
+    val n = readInt32(le).toLong()
+    checkWire(n >= 1L && n <= remaining, "invalid BSON string length")
+    val s = String.fromUtf8(readBytes(n - 1L))
+    checkWire(byte() == 0, "bad BSON string terminator")
+    return s
+}
+
+private fun ByteArrayReader.value(tag: Int, depth: Int): Bson = when (tag) {
+    1 -> Bson.Real(readDouble(le))
+    2 -> Bson.Text(string())
+    3 -> Bson.Object(document(depth + 1))
+
+    4 -> {
+        val items = document(depth + 1).fields
+        Bson
+            .Values(
+                Array<Bson>(items.size) { i ->
+                    checkWire(items[i]._1 == i.toString(), "invalid BSON array index")
+                    items[i]._2
+                }
+            )
+    }
+
+    5 -> {
+        var length = readInt32(le).toLong()
+        val subtype = byte()
+        if (subtype == 2) {
+            length -= 4L
+            checkWire(readInt32(le).toLong() == length, "bad legacy BSON binary size")
+        }
+        checkWire(length >= 0L && length <= remaining, "invalid BSON binary length")
+        Bson.Binary(readBytes(length), subtype)
+    }
+
+    6 -> Bson.Undefined
+    7 -> Bson.ObjectId(readBytes(12L))
+
+    8 -> {
+        val b = byte()
+        checkWire(b == 0 || b == 1, "invalid BSON boolean")
+        Bson.Bool(b == 1)
+    }
+
+    9 -> Bson.DateTime(readInt64(le))
+    10 -> Bson.Null
+    11 -> Bson.Regex(cstring(), cstring())
+    12 -> Bson.DbPointer(string(), readBytes(12L))
+    13 -> Bson.JavaScript(string())
+    14 -> Bson.Symbol(string())
+
+    15 -> {
+        val start = position
+        val size = readInt32(le)
+        val result = Bson.CodeWithScope(string(), document(depth + 1))
+        checkWire(position - start == size.toLong(), "invalid BSON scoped code length")
+        result
+    }
+
+    16 -> Bson.Int32(readInt32(le))
+    17 -> Bson.Timestamp(readUInt64(le))
+    18 -> Bson.Int64(readInt64(le))
+    19 -> Bson.Decimal128(readBytes(16L))
+    127 -> Bson.MaxKey
+    255 -> Bson.MinKey
+    else -> throw ProtocolException(f"unknown BSON tag ${tag}")
+}

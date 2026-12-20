@@ -1,0 +1,202 @@
+package scoop.integration
+
+import scoop.asyncio.*
+import scoop.db.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.sql.wire.SqlServerException
+import scoop.text.*
+import scoop.time.Duration
+
+private fun arguments(id: Long, text: String): SqlArguments = SqlArguments
+    .positional(
+        [
+            SqlParameter(RowValue.Signed(id)),
+            SqlParameter(RowValue.Text(text)),
+            SqlParameter(RowValue.Bytes([0, -1, 42])),
+            SqlParameter(RowValue.Null)
+        ]
+    )
+
+private suspend fun update(statement: Statement, args: SqlArguments): Long? = when (statement
+    .execute(args)
+) {
+    case SqlResult.Update(val result) -> result.affectedRows
+    case SqlResult.Rows(_) -> throw IllegalStateException(Some("expected update"))
+}
+
+private suspend fun query(statement: Statement): ResultSet = when (statement
+    .execute(SqlArguments.empty())
+) {
+    case SqlResult.Rows(val result) -> result
+    case SqlResult.Update(_) -> throw IllegalStateException(Some("expected rows"))
+}
+
+internal suspend fun checkSql(db: TransactionalSqlConnection, pg: Boolean) {
+    val blob = if (pg) "BYTEA" else "BLOB"
+    val bind = if (pg) "$1,$2,$3,$4" else "?,?,?,?"
+    val insert = "INSERT INTO samples VALUES (" + bind + ")"
+    val select = "SELECT id, label, bytes_col, note FROM samples ORDER BY id"
+    try {
+        db.prepare("SELECT 1", DbCallOptions(Some(Duration.ZERO)))
+        throw IllegalStateException(Some("zero deadline accepted"))
+    } catch (_error: DbTimeoutException) {
+        verify(!db.isClosed, "zero deadline closed a healthy session")
+    }
+    val text = "茶 🥄 '); DROP TABLE samples; --"
+    db
+        .prepare(
+            "CREATE TEMPORARY TABLE samples (id BIGINT PRIMARY KEY, label TEXT, bytes_col " +
+                blob +
+                ", note TEXT)"
+        )
+        .useAsync { stmt -> update(stmt, SqlArguments.empty()) }
+    db
+        .prepare(select)
+        .useAsync { statement ->
+            query(statement)
+                .useAsync { empty ->
+                    verify(empty.schema.columns.size == 4L, "missing empty result metadata")
+                    when (empty.next()) {
+                        case Some(_) -> throw IllegalStateException(Some("expected empty table"))
+                        case None -> Unit
+                    }
+                }
+        }
+    db
+        .transaction { tx ->
+            tx
+                .prepare(insert)
+                .useAsync { stmt ->
+                    verify(stmt.parameters.size == 4L, "expected four parameters")
+                    try {
+                        stmt.execute(SqlArguments.empty())
+                        throw IllegalStateException(Some("missing arguments accepted"))
+                    } catch (_error: IllegalArgumentException) {
+                        Unit
+                    }
+                    verify(update(stmt, arguments(1L, text)) == Some(1L), "insert count")
+                    verify(update(stmt, arguments(2L, "")) == Some(1L), "rebind count")
+                }
+        }
+    val previous = db.prepare(select)
+    db
+        .beginTransaction()
+        .useAsync { tx ->
+            try {
+                previous.execute(SqlArguments.empty())
+                throw IllegalStateException(Some("transaction accepted an outside statement"))
+            } catch (_error: DbBusyException) {
+                Unit
+            }
+            tx
+                .prepare("DELETE FROM samples")
+                .useAsync { stmt ->
+                    verify(update(stmt, SqlArguments.empty()) == Some(2L), "delete count")
+                }
+            tx.rollback()
+            verify(tx.state == SqlTransactionState.RolledBack, "rollback state")
+        }
+    previous.close()
+    try {
+        db.prepare(insert).useAsync { stmt -> update(stmt, arguments(1L, "duplicate")) }
+        throw IllegalStateException(Some("expected duplicate key error"))
+    } catch (error: SqlServerException) {
+        verify(!db.isClosed, "lost connection after duplicate")
+        if (pg)
+            verify(error.sqlState == "23505", "PostgreSQL duplicate SQLSTATE")
+        else
+            verify(error.sqlState == "23000" && error.number == Some(1062), "MySQL duplicate error")
+    }
+    if (pg) {
+        db
+            .prepare("UPDATE samples SET note = $1 WHERE id = $2 RETURNING id, note")
+            .useAsync { stmt ->
+                val args = SqlArguments
+                    .named(
+                        [
+                            NamedSqlParameter("$2", SqlParameter(RowValue.Signed(2L))),
+                            NamedSqlParameter("$1", SqlParameter(RowValue.Text("returned")))
+                        ]
+                    )
+                when (stmt.execute(args)) {
+                    case SqlResult.Rows(val changed) ->
+                        changed
+                            .useAsync { rows ->
+                                val record = rows.next()!!
+                                verify(
+                                    RowCell(record.get("id")).readLong() == 2L,
+                                    "named parameters"
+                                )
+                                verify(
+                                    RowCell(record.get("note")).readString() == "returned",
+                                    "RETURNING"
+                                )
+                            }
+                    case SqlResult.Update(_) ->
+                        throw IllegalStateException(Some("RETURNING did not return rows"))
+                }
+            }
+    }
+    val large = "SELECT REPEAT('A', 60000) AS big"
+    db
+        .prepare(large)
+        .useAsync { statement ->
+            query(statement)
+                .useAsync { result ->
+                    verify(
+                        RowCell(result.next()!!.get(0L)).readString().byteLength == 60000L,
+                        "large row"
+                    )
+                }
+        }
+    db
+        .prepare(select)
+        .useAsync { stmt ->
+            query(stmt)
+                .useAsync { rows ->
+                    val row = rows.next()!!
+                    verify(RowCell(row.get("id")).readLong() == 1L, "unexpected id")
+                    verify(RowCell(row.get("label")).readString() == text, "text binding changed")
+                    verify(
+                        RowCell(row.get("bytes_col")).readBytes().toHexString() == "00ff2a",
+                        "bytes changed"
+                    )
+                    verify(RowCell(row.get("note")).isNull(), "NULL changed")
+                    try {
+                        db.prepare("SELECT 1")
+                        throw IllegalStateException(Some("active result did not reserve session"))
+                    } catch (_error: DbBusyException) {
+                        Unit
+                    }
+                }
+            query(stmt)
+                .useAsync { rows ->
+                    verify(RowCell(rows.next()!!.get(0L)).readLong() == 1L, "first row")
+                    verify(RowCell(rows.next()!!.get(1L)).readString() == "", "empty string")
+                    when (rows.next()) {
+                        case Some(_) -> throw IllegalStateException(Some("unexpected extra row"))
+                        case None -> Unit
+                    }
+                }
+        }
+}
+
+internal suspend fun checkTimeout(db: TransactionalSqlConnection, pg: Boolean) {
+    val options = DbCallOptions(Some(Duration.milliseconds(50L)))
+    val sql = if (pg) "SELECT pg_sleep(2)" else "SELECT SLEEP(2)"
+    try {
+        db
+            .prepare(sql)
+            .useAsync { stmt ->
+                when (stmt.execute(SqlArguments.empty(), options)) {
+                    case SqlResult.Rows(val rows) ->
+                        rows.useAsync { result -> result.next(options) }
+                    case SqlResult.Update(_) -> Unit
+                }
+            }
+        throw IllegalStateException(Some("deadline did not fire"))
+    } catch (_error: DbTimeoutException) {
+        verify(db.isClosed, "timed out protocol is reusable")
+    }
+}

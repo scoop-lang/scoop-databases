@@ -1,0 +1,87 @@
+package scoop.integration
+
+import scoop.asyncio.*
+import scoop.db.mongodb.*
+import scoop.db.surrealdb.*
+import scoop.json.*
+
+internal suspend fun checkMongo(client: MongoClient) {
+    val items = client.collection("items")
+    val id = Document([("_id", Bson.Int32(1))])
+    val sample = Document(
+        [("_id", Bson.Int32(1)), ("text", Bson.Text("茶")), ("file", Bson.Binary([0, -1], 0))]
+    )
+    items.deleteMany(Document())
+    val result = items
+        .insertMany(
+            [sample, Document([("text", Bson.Text("second"))]), Document([("text", Bson.Null)])]
+        )
+    verify(result.require("n").longValue() == 3L, "insert count")
+    try {
+        items.insertOne(sample)
+        throw IllegalStateException(Some("expected duplicate key"))
+    } catch (error: MongoException) {
+        verify(error.code == Some(11000L), "wrong duplicate key code")
+    }
+    items
+        .find(batchSize = 1)
+        .useAsync { cursor ->
+            var count = 0
+            while (true) {
+                val doc = cursor.next() ?: break
+                doc.require("_id")
+                count += 1
+            }
+            verify(count == 3, "getMore lost documents")
+        }
+    items.find(batchSize = 1).useAsync { cursor -> cursor.next() }
+    val patch = Document([("$set", Bson.Object(Document([("text", Bson.Text("树"))])))])
+    verify(items.updateOne(id, patch).require("nModified").longValue() == 1L, "modified count")
+    items
+        .find(id)
+        .useAsync { cursor ->
+            val doc = cursor.next()!!
+            verify(doc.require("text").stringValue() == "树", "updated value")
+            verify(doc.require("file").bytes()[1L].toInt() == -1, "binary subtype")
+        }
+    items
+        .aggregate([Document([("$count", Bson.Text("total"))])])
+        .useAsync { cursor ->
+            verify(cursor.next()!!.require("total").longValue() == 3L, "aggregate")
+        }
+    verify(items.deleteOne(id).require("n").longValue() == 1L, "delete count")
+    val remaining = items.find(batchSize = 1)
+    client.close()
+    verify(remaining.isClosed, "connection did not close live cursor")
+    remaining.close()
+}
+
+internal suspend fun checkSurreal(client: SurrealClient) {
+    val target = "item:example"
+    verify(client.version().byteLength > 0L, "version")
+    client
+        .query(
+            "DEFINE NAMESPACE IF NOT EXISTS test; DEFINE DATABASE IF NOT EXISTS scoop; DEFINE TABLE IF NOT EXISTS item SCHEMALESS;"
+        )
+    client.delete(target)
+    client.create(target, Json.parse("{\"name\":\"茶\",\"score\":1}"))
+    client.merge(target, Json.parse("{\"score\":2}"))
+    val record = client.select(target)
+    verify(record["name"]!!.asString() == "茶" && record["score"]!!.asLong() == 2L, "merge")
+    val result = client
+        .query("SELECT * FROM item WHERE score = $n; RETURN $n;", Json.parse("{\"n\":2}"))
+    verify(
+        result.size == 2L && result[0L].size == 1L && result[1L].asLong() == 2L,
+        "SurrealQL binding"
+    )
+    try {
+        client.query("THROW 'expected failure';")
+        throw IllegalStateException(Some("missing SurrealQL error"))
+    } catch (error: SurrealException) {
+        verify(error.statement == Some(0L), "expected statement error")
+    }
+    client.update(target, Json.parse("{\"name\":\"changed\"}"))
+    verify(client.select(target)["name"]!!.asString() == "changed", "update")
+    client.delete(target)
+    verify(client.query("SELECT * FROM item;")[0L].size == 0L, "delete")
+}

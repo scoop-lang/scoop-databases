@@ -1,0 +1,71 @@
+package scoop.integration
+
+import scoop.asyncio.*
+import scoop.db.*
+import scoop.db.mysql.*
+import scoop.db.postgresql.*
+import scoop.db.mongodb.*
+import scoop.db.surrealdb.*
+import scoop.db.wire.*
+import scoop.platform.env.environmentVariable
+import scoop.platform.fs.Path
+import scoop.tls.*
+import scoop.tls.asyncio.*
+import scoop.time.Duration
+
+internal fun verify(value: Boolean, reason: String) {
+    if (!value) throw IllegalStateException(Some(reason))
+}
+
+private fun env(name: String): String = environmentVariable(name)?.decodeUtf8() ?:
+    throw IllegalArgumentException(Some("missing " + name))
+
+private fun runCase(name: String, test: suspend (CoroutineScope) -> Unit): Int {
+    println("Testing " + name)
+    try {
+        eventLoop().run { test(this) }
+        println("PASS " + name)
+        return 0
+    } catch (error: Throwable) {
+        if (error is Exception) println(error.message ?: "no exception message")
+        error.printStackTrace()
+        println("FAIL " + name)
+        return 1
+    }
+}
+
+fun main(): Int {
+    val password = env("SCOOP_DB_PASSWORD")
+    val host = "127.0.0.1"
+    val options = DbCallOptions(Some(Duration.seconds(15L)))
+    var failed = runCase("MySQL") { _ ->
+        openTlsClientContext(Path.fromString(env("SCOOP_DB_CA")))
+            .use suspend { context ->
+                val tls = WireTls(context, TlsPeerName.Dns("localhost"))
+                val source = MySqlDataSource(host, "scoop", "scoop", password, 43306, Some(tls))
+                source.connect(options).useAsync { db -> checkSql(db, false) }
+                source.connect().useAsync { db -> checkTimeout(db, false) }
+            }
+    }
+    failed += runCase("PostgreSQL") { _ ->
+        val source = PostgresDataSource(host, "scoop", "scoop", password, 45432)
+        source.connect(options).useAsync { db -> checkSql(db, true) }
+        source.connect().useAsync { db -> checkTimeout(db, true) }
+    }
+    failed += runCase("MongoDB") { _ ->
+        val source = MongoDataSource(
+            host,
+            "scoop",
+            Some(MongoCredentials("scoop", password)),
+            47017
+        )
+        source.connect(options).useAsync { client -> checkMongo(client) }
+    }
+    failed += runCase("SurrealDB") { scope ->
+        val auth = SurrealAuth.Basic("scoop", password)
+        SurrealClient
+            .open(scope, "http://127.0.0.1:48000/rpc", "test", "scoop", auth)
+            .useAsync { client -> checkSurreal(client) }
+    }
+    return failed
+}

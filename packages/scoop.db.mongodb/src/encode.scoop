@@ -1,0 +1,144 @@
+package scoop.db.mongodb
+
+import scoop.bytes.*
+import scoop.db.wire.*
+
+internal val le = ByteOrder.LittleEndian
+
+private fun size(n: Long): Int {
+    if (n < 0L || n > 16777216L)
+        throw IllegalArgumentException(Some("BSON document exceeds 16 MiB"))
+    return n.toInt()
+}
+
+private fun ByteArrayBuilder.string(value: String) {
+    writeInt32(size(value.byteLength + 1L), le)
+    append(value.toByteArray())
+    putByte(0)
+}
+
+private fun ByteArrayBuilder.fixed(bytes: Array<Byte>, n: Long) {
+    if (bytes.size != n) throw IllegalArgumentException(Some("invalid BSON value width"))
+    append(bytes)
+}
+
+private fun ByteArrayBuilder.key(tag: Int, name: String) {
+    putByte(tag)
+    cstring(name)
+}
+
+internal fun encodeDocument(doc: Document, depth: Int): Array<Byte> {
+    if (depth > 100) throw IllegalArgumentException(Some("BSON nesting exceeds 100 levels"))
+    val body = ByteArrayBuilder()
+    for ((name, value) in doc.fields) {
+        when (value) {
+            case Bson.Real(val n) -> {
+                body.key(1, name);
+                body.writeDouble(n, le)
+            }
+
+            case Bson.Text(val s) -> {
+                body.key(2, name);
+                body.string(s)
+            }
+
+            case Bson.Object(val nested) -> {
+                body.key(3, name)
+                body.append(encodeDocument(nested, depth + 1))
+            }
+
+            case Bson.Values(val values) -> {
+                body.key(4, name)
+                val fields = Array<(String, Bson)>(values.size) { i -> (i.toString(), values[i]) }
+                body.append(encodeDocument(Document(fields), depth + 1))
+            }
+
+            case Bson.Binary(val data, val subtype) -> {
+                if (subtype < 0 || subtype > 255)
+                    throw IllegalArgumentException(Some("invalid binary subtype"))
+                body.key(5, name)
+                body.writeInt32(size(data.size + (if (subtype == 2) 4L else 0L)), le)
+                body.putByte(subtype)
+                if (subtype == 2) body.writeInt32(size(data.size), le)
+                body.append(data)
+            }
+
+            case Bson.Undefined -> body.key(6, name)
+
+            case Bson.ObjectId(val bytes) -> {
+                body.key(7, name);
+                body.fixed(bytes, 12L)
+            }
+
+            case Bson.Bool(val b) -> {
+                body.key(8, name);
+                body.putByte(if (b) 1 else 0)
+            }
+
+            case Bson.DateTime(val time) -> {
+                body.key(9, name);
+                body.writeInt64(time, le)
+            }
+
+            case Bson.Null -> body.key(10, name)
+
+            case Bson.Regex(val pattern, val flags) -> {
+                body.key(11, name)
+                body.cstring(pattern)
+                body.cstring(flags)
+            }
+
+            case Bson.DbPointer(val ns, val id) -> {
+                body.key(12, name)
+                body.string(ns)
+                body.fixed(id, 12L)
+            }
+
+            case Bson.JavaScript(val script) -> {
+                body.key(13, name);
+                body.string(script)
+            }
+
+            case Bson.Symbol(val symbol) -> {
+                body.key(14, name);
+                body.string(symbol)
+            }
+
+            case Bson.CodeWithScope(val script, val scope) -> {
+                body.key(15, name)
+                val bytes = encodeDocument(scope, depth + 1)
+                body.writeInt32(size(9L + script.byteLength + bytes.size), le)
+                body.string(script)
+                body.append(bytes)
+            }
+
+            case Bson.Int32(val n) -> {
+                body.key(16, name);
+                body.writeInt32(n, le)
+            }
+
+            case Bson.Timestamp(val n) -> {
+                body.key(17, name);
+                body.writeUInt64(n, le)
+            }
+
+            case Bson.Int64(val n) -> {
+                body.key(18, name);
+                body.writeInt64(n, le)
+            }
+
+            case Bson.Decimal128(val bytes) -> {
+                body.key(19, name);
+                body.fixed(bytes, 16L)
+            }
+
+            case Bson.MinKey -> body.key(255, name)
+            case Bson.MaxKey -> body.key(127, name)
+        }
+    }
+    val out = ByteArrayBuilder()
+    out.writeInt32(size(body.size + 5L), le)
+    out.append(body.toByteArray())
+    out.putByte(0)
+    return out.toByteArray()
+}

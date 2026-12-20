@@ -1,0 +1,20 @@
+schema = 1
+
+[workspace]
+members = [
+    "packages/scoop.db.wire",
+    "packages/scoop.db.sql.wire",
+    "packages/scoop.db.mysql",
+    "packages/scoop.db.postgresql",
+    "packages/scoop.db.mongodb",
+    "packages/scoop.db.surrealdb",
+    "integration"
+]
+default-members = [
+    "packages/scoop.db.wire",
+    "packages/scoop.db.sql.wire",
+    "packages/scoop.db.mysql",
+    "packages/scoop.db.postgresql",
+    "packages/scoop.db.mongodb",
+    "packages/scoop.db.surrealdb"
+]

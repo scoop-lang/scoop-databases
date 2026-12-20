@@ -1,0 +1,199 @@
+package scoop.db.mongodb
+
+import scoop.db.*
+import scoop.db.wire.*
+
+public class MongoCollection internal constructor(
+    private val client: MongoClient,
+    public val name: String
+) {
+    public suspend fun insertOne(
+        document: Document,
+        options: DbCallOptions = DbCallOptions()
+    ): Document = insertMany([document], options)
+
+    public suspend fun insertMany(
+        documents: Array<Document>,
+        options: DbCallOptions = DbCallOptions()
+    ): Document {
+        if (documents.size == 0L) throw IllegalArgumentException(Some("empty insert"))
+        val values = Array<Bson>(documents.size) { i -> Bson.Object(documents[i]) }
+        return client
+            .command(
+                Document([("insert", Bson.Text(name)), ("documents", Bson.Values(values))]),
+                options
+            )
+    }
+
+    public suspend fun updateOne(
+        filter: Document,
+        changes: Document,
+        upsert: Boolean = false,
+        options: DbCallOptions = DbCallOptions()
+    ): Document {
+        val update = Document(
+            [("q", Bson.Object(filter)), ("u", Bson.Object(changes)), ("upsert", Bson.Bool(upsert))]
+        )
+        return client
+            .command(
+                Document(
+                    [("update", Bson.Text(name)), ("updates", Bson.Values([Bson.Object(update)]))]
+                ),
+                options
+            )
+    }
+
+    public suspend fun deleteOne(
+        filter: Document,
+        options: DbCallOptions = DbCallOptions()
+    ): Document = deleteMatching(filter, 1, options)
+
+    public suspend fun deleteMany(
+        filter: Document,
+        options: DbCallOptions = DbCallOptions()
+    ): Document = deleteMatching(filter, 0, options)
+
+    private suspend fun deleteMatching(
+        filter: Document,
+        limit: Int,
+        options: DbCallOptions
+    ): Document {
+        val deletion = Document([("q", Bson.Object(filter)), ("limit", Bson.Int32(limit))])
+        return client
+            .command(
+                Document(
+                    [("delete", Bson.Text(name)), ("deletes", Bson.Values([Bson.Object(deletion)]))]
+                ),
+                options
+            )
+    }
+
+    public suspend fun find(
+        filter: Document = Document(),
+        batchSize: Int = 101,
+        limit: Long = 0L,
+        options: DbCallOptions = DbCallOptions()
+    ): ResultStream<Document> {
+        if (batchSize < 1 || limit < 0L)
+            throw IllegalArgumentException(Some("invalid batch size or limit"))
+        val request = Document(
+            [
+                ("find", Bson.Text(name)),
+                ("filter", Bson.Object(filter)),
+                ("batchSize", Bson.Int32(batchSize)),
+                ("limit", Bson.Int64(limit))
+            ]
+        )
+        return Cursor(client, name, batchSize, client.command(request, options))
+    }
+
+    public suspend fun aggregate(
+        pipeline: Array<Document>,
+        batchSize: Int = 101,
+        options: DbCallOptions = DbCallOptions()
+    ): ResultStream<Document> {
+        if (batchSize < 1) throw IllegalArgumentException(Some("invalid batch size"))
+        val stages = Array<Bson>(pipeline.size) { i -> Bson.Object(pipeline[i]) }
+        val request = Document(
+            [
+                ("aggregate", Bson.Text(name)),
+                ("pipeline", Bson.Values(stages)),
+                ("cursor", Bson.Object(Document([("batchSize", Bson.Int32(batchSize))])))
+            ]
+        )
+        return Cursor(client, name, batchSize, client.command(request, options))
+    }
+}
+
+internal class Cursor(
+    private val client: MongoClient,
+    private val name: String,
+    private val batchSize: Int,
+    initial: Document
+) : ResultStream<Document> {
+    private var id = 0L
+    private var batch: Array<Bson> = []
+    private var index = 0L
+    private var closed = false
+    private var reading = false
+    public override val isClosed: Boolean get() = closed || client.isClosed
+
+    init {
+        load(initial, "firstBatch")
+    }
+
+    private fun retire() {
+        if (id == 0L) return
+        id = 0L
+        for (i in 0L..<client.cursors.size) {
+            if (client.cursors[i] === this) {
+                client.cursors.removeAt(i)
+                return
+            }
+        }
+    }
+
+    internal fun killRequest(): Document = Document(
+        [("killCursors", Bson.Text(name)), ("cursors", Bson.Values([Bson.Int64(id)]))]
+    )
+
+    private fun load(reply: Document, field: String) {
+        val cursor = reply.require("cursor").document()
+        val nextId = cursor.require("id").longValue()
+        batch = cursor.require(field).array()
+        // Only live server cursors need a killCursors on client shutdown.
+        if (nextId == 0L)
+            retire()
+        else {
+            if (id == 0L) client.cursors.add(this)
+            id = nextId
+        }
+        index = 0L
+    }
+
+    public override suspend fun next(options: DbCallOptions): Document? {
+        if (isClosed) throw DbClosedException("next")
+        if (reading) throw DbBusyException("next")
+        reading = true
+        try {
+            return timed<Document?>("next", options) {
+                while (index == batch.size && id != 0L) {
+                    val more = Document(
+                        [
+                            ("getMore", Bson.Int64(id)),
+                            ("collection", Bson.Text(name)),
+                            ("batchSize", Bson.Int32(batchSize))
+                        ]
+                    )
+                    load(client.command(more), "nextBatch")
+                }
+                if (index == batch.size)
+                    None
+                else {
+                    val value = batch[index].document()
+                    index += 1L
+                    Some(value)
+                }
+            }
+        } catch (error: MongoException) {
+            closed = true
+            retire()
+            throw error
+        } finally {
+            reading = false
+        }
+    }
+
+    public override suspend fun close() {
+        if (isClosed) return
+        if (reading) throw DbBusyException("close cursor")
+        if (id != 0L) {
+            val request = killRequest()
+            val connection = client
+            nonCancellableScope { connection.command(request) }
+            retire()
+        }
+        closed = true
+        batch = []
+    }
+}

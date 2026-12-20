@@ -1,0 +1,35 @@
+package scoop.db.postgresql
+
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.wire.*
+import scoop.test.*
+import scoop.text.*
+
+@Test
+private class PostgresTests {
+    @Test
+    fun `command tags distinguish unknown from zero`() {
+        assertEquals(Some(0L), affected("UPDATE 0"))
+        assertEquals(Some(3L), affected("INSERT 0 3"))
+        assertEquals(None, affected("CREATE TABLE"))
+    }
+
+    @Test
+    fun `Bind keeps null empty and bytea separate`() {
+        val body = bind(
+            "1",
+            [
+                SqlParameter(RowValue.Null),
+                SqlParameter(RowValue.Text("")),
+                SqlParameter(RowValue.Bytes([0, -1]))
+            ]
+        )
+        assertEquals(
+            "00310000000003ffffffff00000000000000065c78303066660000",
+            body.toByteArray().toHexString()
+        )
+        assertEquals(-42L, RowCell(decode(20, "-42")).readLong())
+        assertFailsWith<ProtocolException> { decode(16, "yes") }
+    }
+}

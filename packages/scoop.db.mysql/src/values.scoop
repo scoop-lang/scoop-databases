@@ -1,0 +1,166 @@
+package scoop.db.mysql
+
+import scoop.bytes.*
+import scoop.db.row.*
+import scoop.db.sql.*
+import scoop.db.wire.*
+import scoop.text.*
+
+internal struct Field(val name: String, val type: Int, val unsigned: Boolean, val binary: Boolean)
+
+internal fun column(body: ByteArrayReader): Field {
+    for (_i in 0..<4)
+        body.skip(body.length())
+    val name = String.fromUtf8(body.readBytes(body.length()))
+    body.skip(body.length())
+    checkWire(body.length() == 12L, "invalid MySQL column")
+    val charset = body.u16()
+    body.skip(4L)
+    val type = body.byte()
+    val flags = body.u16()
+    return Field(name, type, (flags and 32) != 0, charset == 63)
+}
+
+internal fun executeBody(id: Long, args: Array<SqlParameter>): Array<Byte> {
+    val out = ByteArrayBuilder()
+    out.writeInt32(id.toInt(), le)
+    out.putByte(0)
+    out.writeInt32(1, le)
+    if (args.size == 0L) return out.toByteArray()
+    val bitmap = MutableArray<Byte>((args.size + 7L) / 8L) { _ -> 0 }
+    val types = ByteArrayBuilder()
+    val values = ByteArrayBuilder()
+    for (i in 0L..<args.size) {
+        val code = when (args[i].value) {
+            case RowValue.Null -> {
+                val pos = i / 8L
+                bitmap[pos] = (bitmap[pos].toInt() or (1 shl (i % 8L))).toByte()
+                6
+            }
+
+            case RowValue.Signed(val n) -> {
+                values.writeInt64(n, le);
+                8
+            }
+
+            case RowValue.Unsigned(val n) -> {
+                values.writeUInt64(n, le);
+                0x8008
+            }
+
+            case RowValue.Boolean(val n) -> {
+                values.putByte(if (n) 1 else 0);
+                1
+            }
+
+            case RowValue.Float32(val n) -> {
+                values.writeFloat(n, le);
+                4
+            }
+
+            case RowValue.Float64(val n) -> {
+                values.writeDouble(n, le);
+                5
+            }
+
+            case RowValue.Text(val text) -> {
+                values.sized(text.toByteArray());
+                253
+            }
+
+            case RowValue.Bytes(val bytes) -> {
+                values.sized(bytes);
+                252
+            }
+
+            else -> throw IllegalArgumentException(Some("expected SQL scalar"))
+        }
+        types.writeUInt16(code.toUShort(), le)
+    }
+    out.append(bitmap)
+    out.putByte(1)
+    out.append(types.toByteArray()).append(values.toByteArray())
+    return out.toByteArray()
+}
+
+private fun digits(n: Long, width: Long = 2L): String = n.toString().padStart(width, '0')
+
+private fun timeValue(data: ByteArrayReader, kind: Int): String {
+    val n = data.byte()
+    var prefix = ""
+    var hours = 0L
+    if (kind == 11) {
+        checkWire(n == 0 || n == 8 || n == 12, "invalid TIME length")
+        if (n > 0) {
+            if (data.byte() != 0) prefix = "-"
+            hours = data.readUInt32(le).toLong() * 24L
+        }
+    } else {
+        checkWire(n == 0 || n == 4 || n == 7 || n == 11, "invalid DATETIME length")
+        prefix = if (n == 0)
+            "0000-00-00"
+        else
+            digits(data.u16().toLong(), 4L) +
+                "-" +
+                digits(data.byte().toLong()) +
+                "-" +
+                digits(data.byte().toLong())
+        if (kind == 10) return prefix
+        prefix += " "
+    }
+    if (n < 7) return prefix + "00:00:00"
+    val time = digits(hours + data.byte().toLong()) +
+        ":" +
+        digits(data.byte().toLong()) +
+        ":" +
+        digits(data.byte().toLong())
+    return prefix + time + (if (n >= 11) "." + digits(data.readUInt32(le).toLong(), 6L) else "")
+}
+
+internal fun scalar(data: ByteArrayReader, field: Field): RowValue {
+    val u = field.unsigned
+    return when (field.type) {
+        1 ->
+            if (u)
+                RowValue.Unsigned(data.readUInt8().toULong())
+            else
+                RowValue.Signed(data.readInt8().toLong())
+        2, 13 ->
+            if (u)
+                RowValue.Unsigned(data.readUInt16(le).toULong())
+            else
+                RowValue.Signed(data.readInt16(le).toLong())
+        3, 9 ->
+            if (u)
+                RowValue.Unsigned(data.readUInt32(le).toULong())
+            else
+                RowValue.Signed(data.readInt32(le).toLong())
+        8 -> if (u) RowValue.Unsigned(data.readUInt64(le)) else RowValue.Signed(data.readInt64(le))
+        4 -> RowValue.Float32(data.readFloat(le))
+        5 -> RowValue.Float64(data.readDouble(le))
+        7, 10, 11, 12 -> RowValue.Text(timeValue(data, field.type))
+        0, 245, 246 -> RowValue.Text(String.fromUtf8(data.readBytes(data.length())))
+
+        15, 16, 247, 248, 249, 250, 251, 252, 253, 254, 255 -> {
+            val bytes = data.readBytes(data.length())
+            if (field.binary) RowValue.Bytes(bytes) else RowValue.Text(String.fromUtf8(bytes))
+        }
+
+        else -> throw ProtocolException(f"unknown MySQL type ${field.type}")
+    }
+}
+
+internal fun binaryRow(data: ByteArrayReader, fields: Array<Field>): Array<RowValue> {
+    val bitmap = data.readBytes((fields.size + 9L) / 8L)
+    val values = ArrayList<RowValue>()
+    for (i in 0L..<fields.size) {
+        val bit = i + 2L
+        val mask = 1 shl (bit % 8L)
+        if ((bitmap[bit / 8L].toInt() and mask) != 0)
+            values.add(RowValue.Null)
+        else
+            values.add(scalar(data, fields[i]))
+    }
+    checkWire(data.remaining == 0L, "extra MySQL row data")
+    return values.toArray()
+}
