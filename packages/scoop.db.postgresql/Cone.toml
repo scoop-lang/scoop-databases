@@ -5,6 +5,12 @@ group = "scoop"
 name = "scoop.db.postgresql"
 version = "0.1.0"
 kind = "library"
+description = "使用扩展查询协议的异步 PostgreSQL 客户端，支持参数绑定、逐行读取和事务"
+categories = ["database"]
+keywords = ["PostgreSQL", "数据库", "SQL", "异步"]
+authors = { workspace = true }
+repository = { workspace = true }
+documentation = { workspace = true }
 
 [dependencies]
 "scoop:scoop.std" = "0.1.0"

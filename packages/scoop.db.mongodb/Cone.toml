@@ -5,6 +5,12 @@ group = "scoop"
 name = "scoop.db.mongodb"
 version = "0.1.0"
 kind = "library"
+description = "支持 BSON 文档、集合操作、聚合与分批游标的异步 MongoDB 客户端"
+categories = ["database"]
+keywords = ["MongoDB", "BSON", "文档", "异步"]
+authors = { workspace = true }
+repository = { workspace = true }
+documentation = { workspace = true }
 
 [dependencies]
 "scoop:scoop.std" = "0.1.0"

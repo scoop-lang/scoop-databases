@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*', 'scoop/*/v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Rehearse vVERSION or scoop/name/vVERSION without publishing'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  main-ci:
+    if: github.event_name == 'push' && github.event.deleted != true
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+    outputs:
+      passed: ${{ steps.lookup.outputs.passed }}
+    steps:
+      - name: Look for successful main CI on the tagged commit
+        id: lookup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if url=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f branch=main -f event=push -f head_sha="$GITHUB_SHA" -f status=success -f per_page=1 \
+            --jq '.workflow_runs[0].html_url // empty') && [[ -n "$url" ]]; then
+            echo "Reusing main CI at $url"
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  ci:
+    needs: main-ci
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.main-ci.result == 'success') }}
+    uses: ./.github/workflows/ci.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      skip-tests: ${{ github.event_name == 'workflow_dispatch' || needs.main-ci.outputs.passed == 'true' }}
+
+  publish:
+    needs: ci
+    if: ${{ !cancelled() && needs.ci.result == 'success' && github.event_name == 'push' && github.ref_type == 'tag' }}
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-registry
+        with:
+          scoop-version: ${{ needs.ci.outputs.scoop-version }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: registry-candidate
+          path: candidate
+      - name: Publish the packages and refresh the registry catalog
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
+        run: |
+          if [[ -z "$AWS_ACCESS_KEY_ID" || "$AWS_ACCESS_KEY_ID" == REPLACE_ME ||
+                -z "$AWS_SECRET_ACCESS_KEY" || "$AWS_SECRET_ACCESS_KEY" == REPLACE_ME ]]; then
+            echo "::error::Configure R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY in Actions secrets, then re-run the failed job."
+            exit 1
+          fi
+          : "${R2_ENDPOINT_URL:?Set the R2_ENDPOINT_URL repository variable}"
+          : "${R2_BUCKET_NAME:?Set the R2_BUCKET_NAME repository variable}"
+          while read -r name; do
+            python tools/scripts/registry/upload.py compiler/tooling/registry "candidate/$name"
+          done < candidate/order.txt

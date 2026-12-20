@@ -18,3 +18,8 @@ default-members = [
     "packages/scoop.db.mongodb",
     "packages/scoop.db.surrealdb"
 ]
+
+[workspace.cone]
+authors = [{ name = "scoop-databases contributors", url = "https://github.com/scoop-lang/scoop-databases" }]
+repository = "https://github.com/scoop-lang/scoop-databases"
+documentation = "https://github.com/scoop-lang/scoop-databases/blob/main/README.md"

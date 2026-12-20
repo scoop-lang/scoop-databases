@@ -1,0 +1,6 @@
+# GitHub-hosted images not yet recognized by actionlint 1.7.12.
+self-hosted-runner:
+  labels:
+    - xcode-27
+    - ubuntu-26.04
+    - ubuntu-26.04-arm

@@ -5,6 +5,12 @@ group = "scoop"
 name = "scoop.db.wire"
 version = "0.1.0"
 kind = "library"
+description = "为 Scoop 数据库驱动提供 TCP 传输、TLS 和 SCRAM 认证"
+categories = ["database"]
+keywords = ["数据库", "TCP", "TLS", "SCRAM"]
+authors = { workspace = true }
+repository = { workspace = true }
+documentation = { workspace = true }
 
 [dependencies]
 "scoop:scoop.std" = "0.1.0"

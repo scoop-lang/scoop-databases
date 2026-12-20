@@ -5,6 +5,12 @@ group = "scoop"
 name = "scoop.db.sql.wire"
 version = "0.1.0"
 kind = "library"
+description = "为 MySQL 和 PostgreSQL 驱动共享异步 SQL 会话、结果集与事务管理"
+categories = ["database"]
+keywords = ["数据库", "SQL", "事务", "异步"]
+authors = { workspace = true }
+repository = { workspace = true }
+documentation = { workspace = true }
 
 [dependencies]
 "scoop:scoop.std" = "0.1.0"

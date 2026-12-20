@@ -139,3 +139,14 @@ bash integration/remote.sh mds 2.3.10
 ```
 
 [脚本](integration/remote.sh)在远端用随机口令、临时 TLS 证书和随机回环端口启动 MySQL 8.4、PostgreSQL 17、MongoDB 8.0 及 SurrealDB 3.3.0 或 2.3.10。退出时清理本次容器、匿名卷、隧道与临时文件，保留 Docker 镜像。测试只应针对这些临时实例运行，会在测试库中写入和删除数据。
+
+## CI 与发布
+
+[CI](https://github.com/scoop-lang/scoop-databases/actions/workflows/ci.yml) 使用同一版 Scoop 在 Linux x64、Linux ARM64、macOS ARM64 和 Windows x64 上检查、构建和测试。Linux x64 还在 GitHub 托管的临时环境中启动四个数据库做集成测试。打包作业在模拟 S3 中验证每个包的上传、重试与版本冲突处理。
+
+[Release](https://github.com/scoop-lang/scoop-databases/actions/workflows/release.yml) 复用同一提交已通过的 main CI。手动运行时填入标签，只生成并验证候选包。推送标签才会进入 `publish`。
+
+- `v0.1.0` 要求六个库的版本均为 0.1.0，按根清单 `default-members` 顺序先发布两个共享库，再发布四个客户端。集成程序不参与发布。
+- `scoop/scoop.db.mysql/v0.1.0` 这类标签用于单独发布某个库，所需的共享库版本应已发布。
+
+仓库 Actions 变量为 `R2_ENDPOINT_URL`、`R2_BUCKET_NAME`，密钥为 `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`。密钥为空或仍是占位值时，发布作业会在上传前退出。更新密钥后在原运行页选择 **Re-run failed jobs**，沿用已验证的 `registry-candidate`。

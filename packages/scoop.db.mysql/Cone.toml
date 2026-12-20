@@ -5,6 +5,12 @@ group = "scoop"
 name = "scoop.db.mysql"
 version = "0.1.0"
 kind = "library"
+description = "支持预编译语句、流式读行和事务的异步 MySQL 客户端"
+categories = ["database"]
+keywords = ["MySQL", "数据库", "SQL", "异步"]
+authors = { workspace = true }
+repository = { workspace = true }
+documentation = { workspace = true }
 
 [dependencies]
 "scoop:scoop.std" = "0.1.0"

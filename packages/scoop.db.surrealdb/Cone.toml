@@ -5,6 +5,12 @@ group = "scoop"
 name = "scoop.db.surrealdb"
 version = "0.1.0"
 kind = "library"
+description = "通过 HTTP RPC 操作记录、执行带变量 SurrealQL 查询的异步 SurrealDB 客户端"
+categories = ["database"]
+keywords = ["SurrealDB", "SurrealQL", "RPC", "异步"]
+authors = { workspace = true }
+repository = { workspace = true }
+documentation = { workspace = true }
 
 [dependencies]
 "scoop:scoop.std" = "0.1.0"
