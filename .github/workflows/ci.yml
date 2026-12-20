@@ -91,9 +91,9 @@ jobs:
       - name: Rehearse publication, retries and conflicts in isolated S3 buckets
         run: |
           python -m pip install 'moto[s3]>=5.1,<6'
-          while read -r name; do
-            python tools/scripts/registry/test_publication.py compiler/tooling/registry "candidate/$name"
-          done < candidate/order.txt
+          for root in candidate/*; do
+            python tools/scripts/registry/test_publication.py compiler/tooling/registry "$root"
+          done
       - if: inputs.tag != ''
         uses: actions/upload-artifact@v7
         with:

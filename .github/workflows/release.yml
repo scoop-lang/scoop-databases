@@ -1,12 +1,13 @@
 name: Release
+run-name: ${{ github.event_name == 'push' && 'Release' || 'Rehearse' }} ${{ inputs.tag || github.ref_name }}
 
 on:
   push:
-    tags: ['v*', 'scoop/*/v*']
+    tags: ['*/*/v*']
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Rehearse vVERSION or scoop/name/vVERSION without publishing'
+        description: 'Build a candidate only, e.g. scoop/scoop.db.mysql/v0.1.0'
         required: true
         type: string
 
@@ -63,7 +64,7 @@ jobs:
         with:
           name: registry-candidate
           path: candidate
-      - name: Publish the packages and refresh the registry catalog
+      - name: Publish the tagged package and refresh the registry catalog
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -77,6 +78,5 @@ jobs:
           fi
           : "${R2_ENDPOINT_URL:?Set the R2_ENDPOINT_URL repository variable}"
           : "${R2_BUCKET_NAME:?Set the R2_BUCKET_NAME repository variable}"
-          while read -r name; do
-            python tools/scripts/registry/upload.py compiler/tooling/registry "candidate/$name"
-          done < candidate/order.txt
+          IFS=/ read -r _ name _ <<< "$GITHUB_REF_NAME"
+          python tools/scripts/registry/upload.py compiler/tooling/registry "candidate/$name"

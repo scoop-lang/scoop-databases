@@ -13,7 +13,7 @@ MySQL 和 PostgreSQL 实现 `scoop.db.sql.TransactionalSqlConnection`。MongoDB 
 
 ## 接入项目
 
-以下假设应用目录与本仓库同级。在应用的 `Cone.toml` 里保留用到的直接依赖。这里列出了示例所需的四个库和辅助 API。完整的消费项目见 [integration](integration/Cone.toml)。
+在应用的 `Cone.toml` 里按需声明直接依赖，Scoop 从官方包仓库解析版本。以下列出了示例所需的四个客户端和辅助 API。本地开发时可参考 [integration](integration/Cone.toml) 使用路径依赖。
 
 ```toml
 [dependencies]
@@ -23,11 +23,11 @@ MySQL 和 PostgreSQL 实现 `scoop.db.sql.TransactionalSqlConnection`。MongoDB 
 "scoop:scoop.json" = "0.1.4"
 "scoop:scoop.tls" = "0.1.3"
 "scoop:scoop.tls.asyncio" = "0.1.3"
-"scoop:scoop.db.wire" = { path = "../scoop-databases/packages/scoop.db.wire", version = "0.1.0" }
-"scoop:scoop.db.mysql" = { path = "../scoop-databases/packages/scoop.db.mysql", version = "0.1.0" }
-"scoop:scoop.db.postgresql" = { path = "../scoop-databases/packages/scoop.db.postgresql", version = "0.1.0" }
-"scoop:scoop.db.mongodb" = { path = "../scoop-databases/packages/scoop.db.mongodb", version = "0.1.0" }
-"scoop:scoop.db.surrealdb" = { path = "../scoop-databases/packages/scoop.db.surrealdb", version = "0.1.0" }
+"scoop:scoop.db.wire" = "0.1.0"
+"scoop:scoop.db.mysql" = "0.1.0"
+"scoop:scoop.db.postgresql" = "0.1.0"
+"scoop:scoop.db.mongodb" = "0.1.0"
+"scoop:scoop.db.surrealdb" = "0.1.0"
 ```
 
 在 `eventLoop().run { ... }` 内创建和使用连接。示例中的 `host`、`user`、`password` 和 `token` 由应用提供。TCP 驱动传入 `Some(WireTls(...))` 时必须通过证书和对端名称验证，省略则直接使用明文 TCP。外部网络请配置 TLS 和 HTTPS。MySQL 全量密码认证要求 TLS。自签 CA 的加载方式见 [连接示例](integration/src/main.scoop)。
@@ -146,7 +146,13 @@ bash integration/remote.sh mds 2.3.10
 
 [Release](https://github.com/scoop-lang/scoop-databases/actions/workflows/release.yml) 复用同一提交已通过的 main CI。手动运行时填入标签，只生成并验证候选包。推送标签才会进入 `publish`。
 
-- `v0.1.0` 要求六个库的版本均为 0.1.0，按根清单 `default-members` 顺序先发布两个共享库，再发布四个客户端。集成程序不参与发布。
-- `scoop/scoop.db.mysql/v0.1.0` 这类标签用于单独发布某个库，所需的共享库版本应已发布。
+每个标签只发布一个库，格式为 `group/name/vVERSION`。名称和版本须与对应的 `Cone.toml` 一致。不同库可以独立升级。以发布 MySQL 客户端为例，在已通过 CI 的提交上执行以下命令。
+
+```sh
+git tag scoop/scoop.db.mysql/v0.1.0
+git push origin refs/tags/scoop/scoop.db.mysql/v0.1.0
+```
+
+首次发布先发布 `scoop.db.wire`，再发布 `scoop.db.sql.wire`，确认依赖已可用后逐个发布客户端。`integration` 只用于测试。
 
 仓库 Actions 变量为 `R2_ENDPOINT_URL`、`R2_BUCKET_NAME`，密钥为 `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`。密钥为空或仍是占位值时，发布作业会在上传前退出。更新密钥后在原运行页选择 **Re-run failed jobs**，沿用已验证的 `registry-candidate`。
