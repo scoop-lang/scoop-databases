@@ -1,0 +1,25 @@
+package scoop.db.wire
+
+import scoop.asyncio.*
+import scoop.db.DbCallOptions
+import scoop.test.*
+import scoop.time.Duration
+
+private effect RequestId(Int)
+
+@Test
+private class TimedTests {
+    @Test
+    fun `timed operation inherits the caller binding across suspension`() {
+        val id = handle(RequestId(42)) {
+            eventLoop()
+                .run {
+                    timed("read", DbCallOptions(Some(Duration.seconds(10L)))) {
+                        currentEventLoop().sleep(Duration.milliseconds(1L))
+                        ask<RequestId>()
+                    }
+                }
+        }
+        assertEquals(42, id)
+    }
+}

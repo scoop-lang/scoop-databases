@@ -2,7 +2,7 @@
 
 ## 公共约定
 
-驱动使用创建连接的 EventLoop，单个连接按顺序提交请求。需要并发时分别建立连接。用 `useAsync` 在事件循环或所属协程作用域退出前关闭连接、语句和流。不要跨线程共享连接或在另一个任务取行期间关闭结果集。
+在 `eventLoop().run { ... }` 中创建和使用连接，由事件循环提供 `Context<EventLoop>`。驱动使用创建连接的事件循环，单个连接按顺序提交请求。需要并发时分别建立连接。用 `useAsync` 在事件循环或所属协程作用域退出前关闭连接、语句和流。不要跨线程共享连接或在另一个任务取行期间关闭结果集。
 
 - MySQL、PostgreSQL、MongoDB 使用 `DbCallOptions` 设置单次调用的相对超时。缺省无限，负值报参数错误，零在发包前报 `DbTimeoutException`。在途 TCP 读写发生取消、超时、断链或协议失步时放弃连接。写入是否已生效需要应用确认。
 - TCP 驱动的 `WireTls` 借用调用方的 `TlsClientContext` 和预期对端名。MySQL 先发送 SSLRequest，PostgreSQL 先协商 SSL，MongoDB 直接建立 TLS。指定 TLS 后握手失败会终止连接。没有自动获取或信任服务器公钥的路径。
@@ -11,12 +11,14 @@
 
 ## SQL
 
+MySQL 和 PostgreSQL 共用 `scoop.db.sql.wire.SqlProtocol`。协议实现的 `wire`、`inTransaction` 和 `aborted` 只读取本地状态，getter 的效应行是 `!{}`。挂起操作允许 `!{Context<EventLoop>, Throw<Throwable>}`。传给 `Wire.connect` 的握手回调和传给 `timed` 的操作回调会把各自的效应传播给调用方。
+
 两个驱动实现 `scoop.db.sql` 会话。一次准备一条 SQL，执行一次得到一组行或受影响行数。SQL 文本和参数分开发送。每次 `execute` 必须完整绑定，`RowValue.Null` 表示 SQL NULL。类型提示请写在 SQL 类型转换中，`nativeTypeName` 参数须留空。
 
 - `SqlResult.Rows` 即使没有数据也提供有序列信息。`next` 按需读行，外层 `None` 表示结束。提前关闭结果集会读完剩余响应以恢复协议边界。读完或关闭前，其他操作会得到 `DbBusyException`。行是独立快照，重名列按序号取。
 - `SqlResult.Update` 的 `affectedRows` 为 `Some(0L)` 表示明确零行，为 `None` 表示命令没有可靠计数。
 - 使用 `db.transaction { tx -> ... }` 或 `beginTransaction`。事务独占会话，旧语句不能混入，活动事务关闭时回滚。不要手发事务控制语句或在 MySQL 事务中执行隐式提交的 DDL。检测到服务端事务状态与会话不符时连接失效。
-- `scoop.db.sql.wire.SqlServerException` 保留 `sqlState`、MySQL 的 `number` 和消息。直接匹配此类型的应用要在清单中添加 `scoop:scoop.db.sql.wire` 的 path 依赖。一般错误可捕获 `scoop.db.DbException`，网络和取消错误按底层类型抛出。
+- `scoop.db.sql.wire.SqlServerException` 保留 `sqlState`、MySQL 的 `number` 和消息。直接匹配此类型的应用要在清单中添加 `"scoop:scoop.db.sql.wire" = "0.2.0"`。一般错误可捕获 `scoop.db.DbException`，网络和取消错误按底层类型抛出。
 
 ### MySQL
 

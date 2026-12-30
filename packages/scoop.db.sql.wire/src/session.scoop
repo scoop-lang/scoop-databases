@@ -27,7 +27,11 @@ internal class Session(val protocol: SqlProtocol) : TransactionalSqlConnection {
         }
     }
 
-    private suspend fun <T> call(name: String, options: DbCallOptions, block: suspend () -> T): T {
+    private suspend fun <T, effect E> call(
+        name: String,
+        options: DbCallOptions,
+        block: suspend () -> T !E
+    ): T {
         if (isClosed) throw DbClosedException(name)
         if (busy) throw DbBusyException(name)
         busy = true

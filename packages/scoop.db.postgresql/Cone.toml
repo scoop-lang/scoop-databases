@@ -3,7 +3,7 @@ schema = 1
 [cone]
 group = "scoop"
 name = "scoop.db.postgresql"
-version = "0.1.0"
+version = "0.2.0"
 kind = "library"
 description = "使用扩展查询协议的异步 PostgreSQL 客户端，支持参数绑定、逐行读取和事务"
 categories = ["database"]
@@ -13,13 +13,13 @@ repository = { workspace = true }
 documentation = { workspace = true }
 
 [dependencies]
-"scoop:scoop.std" = "0.1.0"
-"scoop:scoop.asyncio" = "0.1.0"
-"scoop:scoop.db" = "0.1.2"
-"scoop:scoop.db.sql" = "0.1.2"
-"scoop:scoop.db.wire" = { path = "../scoop.db.wire", version = "0.1.0" }
-"scoop:scoop.db.sql.wire" = { path = "../scoop.db.sql.wire", version = "0.1.0" }
-"scoop:scoop.crypto" = "0.1.0"
+"scoop:scoop.std" = "0.2.0"
+"scoop:scoop.asyncio" = "0.2.0"
+"scoop:scoop.db" = "0.2.0"
+"scoop:scoop.db.sql" = "0.2.0"
+"scoop:scoop.db.wire" = { path = "../scoop.db.wire", version = "0.2.0" }
+"scoop:scoop.db.sql.wire" = { path = "../scoop.db.sql.wire", version = "0.2.0" }
+"scoop:scoop.crypto" = "0.2.0"
 
 [test-dependencies]
 "scoop:scoop.test" = "0.1.0"

@@ -52,7 +52,11 @@ private class Alarm {
 }
 
 /** Cancel only the current operation. The parent job remains usable after a timeout. */
-public suspend fun <T> timed(operation: String, options: DbCallOptions, block: suspend () -> T): T {
+public suspend fun <T, effect E> timed(
+    operation: String,
+    options: DbCallOptions,
+    block: suspend () -> T !E
+): T {
     ensureActive()
     val delay = options.timeout ?: return block()
     if (delay < Duration.ZERO) throw IllegalArgumentException(Some("negative timeout"))
@@ -86,11 +90,11 @@ public class Wire private constructor(private val tcp: AsyncTcpStream) : AsyncCl
     public val isClosed: Boolean get() = closed
 
     public companion object {
-        public suspend fun <T> connect(
+        public suspend fun <T, effect E> connect(
             host: String,
             port: Int,
             options: DbCallOptions,
-            handshake: suspend (Wire) -> T
+            handshake: suspend (Wire) -> T !E
         ): T = timed("connect", options) {
             val wire = Wire(currentEventLoop().connectTcp(OsString.fromString(host), port))
             try {

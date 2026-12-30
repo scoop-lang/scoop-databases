@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Build a candidate only, e.g. scoop/scoop.db.mysql/v0.1.0'
+        description: 'Build a candidate only, e.g. scoop/scoop.db.mysql/v0.2.0'
         required: true
         type: string
 
