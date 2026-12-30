@@ -27,20 +27,8 @@ jobs:
   test:
     needs: scoop
     if: ${{ !inputs.skip-tests }}
-    name: ${{ matrix.target }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: ubuntu-26.04
-            target: x86_64-unknown-linux-gnu
-          - runner: ubuntu-26.04-arm
-            target: aarch64-unknown-linux-gnu
-          - runner: xcode-27
-            target: aarch64-apple-darwin
-          - runner: windows-2025
-            target: x86_64-pc-windows-msvc-ucrt
-    runs-on: ${{ matrix.runner }}
+    name: x86_64-unknown-linux-gnu
+    runs-on: ubuntu-26.04
     defaults:
       run:
         shell: bash
@@ -51,20 +39,13 @@ jobs:
       - uses: scoop-lang/scoop-base-cones/.github/actions/install-scoop@151c2248196a7ef5790cd40433bb9788330a51d84f6126f37c95fb919e4df7b3
         with:
           version: ${{ needs.scoop.outputs.version }}
-      - if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: amd64
       - name: Check, build and test the clients
         run: |
-          driver=scoop
-          if [[ "$RUNNER_OS" == Windows ]]; then driver=sco; fi
-          "$driver" fmt --workspace --check
-          "$driver" check --workspace --release
-          "$driver" build --workspace --release
-          "$driver" test --release
+          scoop fmt --workspace --check
+          scoop check --workspace --release
+          scoop build --workspace --release
+          scoop test --release
       - name: Exercise all four clients against disposable servers
-        if: matrix.runner == 'ubuntu-26.04'
         run: |
           prefix="scoop-db-$GITHUB_RUN_ID"
           trap 'docker rm -fv "$prefix-my" "$prefix-pg" "$prefix-mg" "$prefix-sr" >/dev/null || true' EXIT

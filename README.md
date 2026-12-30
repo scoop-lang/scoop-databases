@@ -142,9 +142,9 @@ bash integration/remote.sh mds 2.3.10
 
 ## CI 与发布
 
-[CI](https://github.com/scoop-lang/scoop-databases/actions/workflows/ci.yml) 使用同一版 Scoop 在 Linux x64、Linux ARM64、macOS ARM64 和 Windows x64 上检查、构建和测试。Linux x64 还在 GitHub 托管的临时环境中启动四个数据库做集成测试。打包作业在模拟 S3 中验证每个包的上传、重试与版本冲突处理。
+[CI](https://github.com/scoop-lang/scoop-databases/actions/workflows/ci.yml) 在 Linux x64 上检查、构建和测试全部六个纯 Scoop 库，并在同一台运行器中启动四个临时数据库做集成测试。打包作业在模拟 S3 中验证每个包的上传、重试与版本冲突处理。
 
-[Release](https://github.com/scoop-lang/scoop-databases/actions/workflows/release.yml) 复用同一提交已通过的 main CI。手动运行时填入标签，只生成并验证候选包。推送标签才会进入 `publish`。
+[Release](https://github.com/scoop-lang/scoop-databases/actions/workflows/release.yml) 复用同一提交已通过的 main CI。推送标签时若没有匹配的成功记录，发布流程调用同一套 Linux x64 检查和集成测试。手动运行时填入标签，只生成并验证候选包。推送标签才会进入 `publish`。
 
 每个标签只发布一个库，格式为 `group/name/vVERSION`。名称和版本须与对应的 `Cone.toml` 一致。不同库可以独立升级。以发布 MySQL 客户端为例，在已通过 CI 的提交上执行以下命令。
 
