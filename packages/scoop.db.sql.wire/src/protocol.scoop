@@ -1,5 +1,6 @@
 package scoop.db.sql.wire
 
+import scoop.asyncio.EventLoop
 import scoop.db.*
 import scoop.db.row.*
 import scoop.db.sql.*
@@ -23,14 +24,18 @@ public enum Response {
 /** Driver operations on one ordered stream. A row response stays open until next returns None. */
 public interface SqlProtocol {
     public val wire: Wire
+        get() !{}
     public val inTransaction: Boolean
+        get() !{}
     public val aborted: Boolean
-    public suspend fun prepare(sql: String): Prepared
+        get() !{}
+    public suspend fun prepare(sql: String): Prepared !{Context<EventLoop>, Throw<Throwable>}
     public suspend fun execute(id: Long, arguments: Array<SqlParameter>): Response
-    public suspend fun next(): Array<RowValue>?
-    public suspend fun release(id: Long)
-    public suspend fun control(sql: String)
-    public suspend fun terminate()
+        !{Context<EventLoop>, Throw<Throwable>}
+    public suspend fun next(): Array<RowValue>? !{Context<EventLoop>, Throw<Throwable>}
+    public suspend fun release(id: Long) !{Context<EventLoop>, Throw<Throwable>}
+    public suspend fun control(sql: String) !{Context<EventLoop>, Throw<Throwable>}
+    public suspend fun terminate() !{Context<EventLoop>, Throw<Throwable>}
 }
 
 public fun connectSql(protocol: SqlProtocol): TransactionalSqlConnection = Session(protocol)

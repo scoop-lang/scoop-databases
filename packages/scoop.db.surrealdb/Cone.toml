@@ -3,7 +3,7 @@ schema = 1
 [cone]
 group = "scoop"
 name = "scoop.db.surrealdb"
-version = "0.1.0"
+version = "0.2.0"
 kind = "library"
 description = "通过 HTTP RPC 操作记录、执行带变量 SurrealQL 查询的异步 SurrealDB 客户端"
 categories = ["database"]
@@ -13,12 +13,12 @@ repository = { workspace = true }
 documentation = { workspace = true }
 
 [dependencies]
-"scoop:scoop.std" = "0.1.0"
-"scoop:scoop.asyncio" = "0.1.0"
-"scoop:scoop.db" = "0.1.2"
-"scoop:scoop.http.client" = "0.1.0"
-"scoop:scoop.url" = "0.1.0"
-"scoop:scoop.json" = "0.1.0"
+"scoop:scoop.std" = "0.2.0"
+"scoop:scoop.asyncio" = "0.2.0"
+"scoop:scoop.db" = "0.2.0"
+"scoop:scoop.http.client" = "0.2.0"
+"scoop:scoop.url" = "0.2.0"
+"scoop:scoop.json" = "0.2.0"
 
 [test-dependencies]
 "scoop:scoop.test" = "0.1.0"

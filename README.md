@@ -17,17 +17,17 @@ MySQL 和 PostgreSQL 实现 `scoop.db.sql.TransactionalSqlConnection`。MongoDB 
 
 ```toml
 [dependencies]
-"scoop:scoop.asyncio" = "0.1.4"
-"scoop:scoop.db" = "0.1.2"
-"scoop:scoop.db.sql" = "0.1.2"
-"scoop:scoop.json" = "0.1.4"
-"scoop:scoop.tls" = "0.1.3"
-"scoop:scoop.tls.asyncio" = "0.1.3"
-"scoop:scoop.db.wire" = "0.1.0"
-"scoop:scoop.db.mysql" = "0.1.0"
-"scoop:scoop.db.postgresql" = "0.1.0"
-"scoop:scoop.db.mongodb" = "0.1.0"
-"scoop:scoop.db.surrealdb" = "0.1.0"
+"scoop:scoop.asyncio" = "0.2.0"
+"scoop:scoop.db" = "0.2.0"
+"scoop:scoop.db.sql" = "0.2.0"
+"scoop:scoop.json" = "0.2.0"
+"scoop:scoop.tls" = "0.2.0"
+"scoop:scoop.tls.asyncio" = "0.2.0"
+"scoop:scoop.db.wire" = "0.2.0"
+"scoop:scoop.db.mysql" = "0.2.0"
+"scoop:scoop.db.postgresql" = "0.2.0"
+"scoop:scoop.db.mongodb" = "0.2.0"
+"scoop:scoop.db.surrealdb" = "0.2.0"
 ```
 
 在 `eventLoop().run { ... }` 内创建和使用连接。示例中的 `host`、`user`、`password` 和 `token` 由应用提供。TCP 驱动传入 `Some(WireTls(...))` 时必须通过证书和对端名称验证，省略则直接使用明文 TCP。外部网络请配置 TLS 和 HTTPS。MySQL 全量密码认证要求 TLS。自签 CA 的加载方式见 [连接示例](integration/src/main.scoop)。
@@ -122,7 +122,7 @@ suspend fun readItem(scope: CoroutineScope, endpoint: String, token: String) {
 
 ## 构建与验证
 
-使用 Scoop 0.1.4，在仓库根目录执行。首次构建由包管理器解析并下载依赖。默认测试只运行本地 Cone 测试。
+使用 Scoop 0.2.0-alpha.1，在仓库根目录执行。首次构建由包管理器解析并下载依赖。默认测试只运行本地 Cone 测试。
 
 ```sh
 scoop fmt --workspace --check
@@ -142,15 +142,15 @@ bash integration/remote.sh mds 2.3.10
 
 ## CI 与发布
 
-[CI](https://github.com/scoop-lang/scoop-databases/actions/workflows/ci.yml) 使用同一版 Scoop 在 Linux x64、Linux ARM64、macOS ARM64 和 Windows x64 上检查、构建和测试。Linux x64 还在 GitHub 托管的临时环境中启动四个数据库做集成测试。打包作业在模拟 S3 中验证每个包的上传、重试与版本冲突处理。
+[CI](https://github.com/scoop-lang/scoop-databases/actions/workflows/ci.yml) 在 Linux x64 上检查、构建和测试全部六个纯 Scoop 库，并在同一台运行器中启动四个临时数据库做集成测试。打包作业在模拟 S3 中验证每个包的上传、重试与版本冲突处理。
 
-[Release](https://github.com/scoop-lang/scoop-databases/actions/workflows/release.yml) 复用同一提交已通过的 main CI。手动运行时填入标签，只生成并验证候选包。推送标签才会进入 `publish`。
+[Release](https://github.com/scoop-lang/scoop-databases/actions/workflows/release.yml) 复用同一提交已通过的 main CI。推送标签时若没有匹配的成功记录，发布流程调用同一套 Linux x64 检查和集成测试。手动运行时填入标签，只生成并验证候选包。推送标签才会进入 `publish`。
 
 每个标签只发布一个库，格式为 `group/name/vVERSION`。名称和版本须与对应的 `Cone.toml` 一致。不同库可以独立升级。以发布 MySQL 客户端为例，在已通过 CI 的提交上执行以下命令。
 
 ```sh
-git tag scoop/scoop.db.mysql/v0.1.0
-git push origin refs/tags/scoop/scoop.db.mysql/v0.1.0
+git tag scoop/scoop.db.mysql/v0.2.0
+git push origin refs/tags/scoop/scoop.db.mysql/v0.2.0
 ```
 
 首次发布先发布 `scoop.db.wire`，再发布 `scoop.db.sql.wire`，确认依赖已可用后逐个发布客户端。`integration` 只用于测试。

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Build a candidate only, e.g. scoop/scoop.db.mysql/v0.1.0'
+        description: 'Build a candidate only, e.g. scoop/scoop.db.mysql/v0.2.0'
         required: true
         type: string
 
@@ -27,7 +27,7 @@ jobs:
     outputs:
       passed: ${{ steps.lookup.outputs.passed }}
     steps:
-      - name: Look for successful main CI on the tagged commit
+      - name: Look for successful Linux CI on the tagged commit
         id: lookup
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,6 +42,7 @@ jobs:
           fi
 
   ci:
+    name: Linux checks and release candidate
     needs: main-ci
     if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.main-ci.result == 'success') }}
     uses: ./.github/workflows/ci.yml

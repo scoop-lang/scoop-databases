@@ -10,21 +10,21 @@ root-coordinate = "scoop:scoop-databases-integration:0.1.0"
 coordinate = "scoop:scoop-databases-integration:0.1.0"
 kind = "executable"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.mongodb:0.1.0",
-    "scoop:scoop.db.mysql:0.1.0",
-    "scoop:scoop.db.postgresql:0.1.0",
-    "scoop:scoop.db.sql.wire:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.surrealdb:0.1.0",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.db.mongodb:0.2.0",
+    "scoop:scoop.db.mysql:0.2.0",
+    "scoop:scoop.db.postgresql:0.2.0",
+    "scoop:scoop.db.sql.wire:0.2.0",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.surrealdb:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -33,75 +33,75 @@ kind = "path"
 path = "integration"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.charset:0.1.5"
+coordinate = "scoop:scoop.charset:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.text.backend:0.1.5",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.text.backend:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.charset/0.1.5.tar.zst"
-sha256 = "4c982d734494634160f655c57e242f9555e35739c769a0b404eda3c1227caac0"
+archive = "archives/scoop/scoop.charset/0.2.0.tar.zst"
+sha256 = "17393d0b0c13098d8f7b3ccb5005e2fd49e64f5896533d3c56db1da17fa4bd6c"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.compression:0.1.3"
+coordinate = "scoop:scoop.compression:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.compression/0.1.3.tar.zst"
-sha256 = "3dcc674741c3807c470367a6d50908ad30a248d2b6ed85547f1b3addf9745d33"
+archive = "archives/scoop/scoop.compression/0.2.0.tar.zst"
+sha256 = "fd5c0155f69d2976d2cb8891bfc0ed0561d61df5adf24918e41f29fb9f095430"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.compression/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "1c7f9be8218e851273116ee9ed48a43ffe1a0f5b8214c5faa89a37ca247c6263"
+archive = "archives/scoop/scoop.compression/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "83f23eef873896dd09150cb2abc4a6de6e95b84d7339ef79d0cb4e74ff0ec194"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -114,34 +114,34 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.mongodb:0.1.0"
+coordinate = "scoop:scoop.db.mongodb:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -150,17 +150,17 @@ kind = "path"
 path = "packages/scoop.db.mongodb"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.mysql:0.1.0"
+coordinate = "scoop:scoop.db.mysql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db.sql.wire:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db.sql.wire:0.2.0",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -169,17 +169,17 @@ kind = "path"
 path = "packages/scoop.db.mysql"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.postgresql:0.1.0"
+coordinate = "scoop:scoop.db.postgresql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db.sql.wire:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db.sql.wire:0.2.0",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -188,15 +188,15 @@ kind = "path"
 path = "packages/scoop.db.postgresql"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -205,32 +205,32 @@ kind = "path"
 path = "packages/scoop.db.sql.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql:0.1.2"
+coordinate = "scoop:scoop.db.sql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
+    "scoop:scoop.db:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db.sql/0.1.2.tar.zst"
-sha256 = "4d64b16ce96cdaedb84d1681570c624d9263d813720bc2ca097da215a4dccc0e"
+archive = "archives/scoop/scoop.db.sql/0.2.0.tar.zst"
+sha256 = "213946d953c940294a5a10948bbd40a4fc4922dab14021824eb3ea027857c261"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.surrealdb:0.1.0"
+coordinate = "scoop:scoop.db.surrealdb:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.http.client:0.1.3",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.http.client:0.2.0",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
@@ -239,17 +239,17 @@ kind = "path"
 path = "packages/scoop.db.surrealdb"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -258,137 +258,137 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http.asyncio:0.1.3"
+coordinate = "scoop:scoop.http.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
-    "scoop:scoop.compression:0.1.3",
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
+    "scoop:scoop.compression:0.2.0",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.http:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.http:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http.asyncio/0.1.3.tar.zst"
-sha256 = "5b6b32e051e9eea7b078b45bdf6cdbd4819a9ac456e4685fe34fa54a524eff26"
+archive = "archives/scoop/scoop.http.asyncio/0.2.0.tar.zst"
+sha256 = "2e507ec18f8bc160e14e72b5396f643dca30c130e6cf6a371ee493384328fc97"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http.client:0.1.3"
+coordinate = "scoop:scoop.http.client:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
-    "scoop:scoop.charset:0.1.5",
-    "scoop:scoop.compression:0.1.3",
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
+    "scoop:scoop.charset:0.2.0",
+    "scoop:scoop.compression:0.2.0",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.http.asyncio:0.1.3",
-    "scoop:scoop.http:0.1.3",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.http.asyncio:0.2.0",
+    "scoop:scoop.http:0.2.0",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http.client/0.1.3.tar.zst"
-sha256 = "99ac986421ff944409f493af4bec7e56e89ae272f80cd1465b4e7f7028379d24"
+archive = "archives/scoop/scoop.http.client/0.2.0.tar.zst"
+sha256 = "23771f4486ca996c98dbce8d02be1a8178c70c73e344be9cff859e87dd40d51a"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http:0.1.3"
+coordinate = "scoop:scoop.http:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.charset:0.1.5",
-    "scoop:scoop.compression:0.1.3",
+    "scoop:scoop.charset:0.2.0",
+    "scoop:scoop.compression:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.idna:0.1.4",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.idna:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http/0.1.3.tar.zst"
-sha256 = "1eeac94c2912e7a6346bb3d5af99523ffc0d49b5f2e0c5cd01865fa99fdd7585"
+archive = "archives/scoop/scoop.http/0.2.0.tar.zst"
+sha256 = "bfb51b8fa795eacbeb3867e62d6d31e6bde583d613ee9bbd4260de966a828146"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.idna:0.1.4"
+coordinate = "scoop:scoop.idna:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.text.backend:0.1.5",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.text.backend:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.idna/0.1.4.tar.zst"
-sha256 = "129a2d35c7e257d324a7f29e462d1660310c453f586c581bdb3fe19e03bb6924"
+archive = "archives/scoop/scoop.idna/0.2.0.tar.zst"
+sha256 = "ed3f437bcdca40b12b1c31e6d71f93845a76e6664d5aab63b463ddb7fb228386"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -396,118 +396,118 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.text.backend:0.1.5"
+coordinate = "scoop:scoop.text.backend:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.text.backend/0.1.5.tar.zst"
-sha256 = "24fa4e4aed7af5c10fde28316985590d16374e5c95d2c0bc3c16a8aa45a83946"
+archive = "archives/scoop/scoop.text.backend/0.2.0.tar.zst"
+sha256 = "5f47428db320ebefa18de3cdb54cf1391264bcfbc798ac63c0fdecf0db8e5460"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.url:0.1.4"
+coordinate = "scoop:scoop.url:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.idna:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.idna:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.url/0.1.4.tar.zst"
-sha256 = "fa1af4bcaf189f56f92b4ab2c5d426e13d8bfb400809f3ff71eef8d929112af7"
+archive = "archives/scoop/scoop.url/0.2.0.tar.zst"
+sha256 = "4e14d95feb7e3d2bbe0d01e195582f58e9102e4f0c23f876f93435645527ad79"
 
 [[resolutions]]
 root = "packages/scoop.db.mongodb"
 purpose = "production"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.mongodb:0.1.0"
+root-coordinate = "scoop:scoop.db.mongodb:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -520,34 +520,34 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.mongodb:0.1.0"
+coordinate = "scoop:scoop.db.mongodb:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -556,17 +556,17 @@ kind = "path"
 path = "packages/scoop.db.mongodb"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -575,53 +575,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -629,87 +629,87 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.mongodb"
 purpose = "test"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.mongodb:0.1.0"
+root-coordinate = "scoop:scoop.db.mongodb:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -722,34 +722,34 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.mongodb:0.1.0"
+coordinate = "scoop:scoop.db.mongodb:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = ["scoop:scoop.test:0.1.0"]
 
@@ -758,17 +758,17 @@ kind = "path"
 path = "packages/scoop.db.mongodb"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -777,53 +777,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -831,8 +831,8 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.test:0.1.0"
@@ -845,83 +845,83 @@ kind = "sysroot"
 name = "scoop.test"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.mysql"
 purpose = "production"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.mysql:0.1.0"
+root-coordinate = "scoop:scoop.db.mysql:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -934,37 +934,37 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.mysql:0.1.0"
+coordinate = "scoop:scoop.db.mysql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db.sql.wire:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db.sql.wire:0.2.0",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -973,15 +973,15 @@ kind = "path"
 path = "packages/scoop.db.mysql"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -990,33 +990,33 @@ kind = "path"
 path = "packages/scoop.db.sql.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql:0.1.2"
+coordinate = "scoop:scoop.db.sql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
+    "scoop:scoop.db:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db.sql/0.1.2.tar.zst"
-sha256 = "4d64b16ce96cdaedb84d1681570c624d9263d813720bc2ca097da215a4dccc0e"
+archive = "archives/scoop/scoop.db.sql/0.2.0.tar.zst"
+sha256 = "213946d953c940294a5a10948bbd40a4fc4922dab14021824eb3ea027857c261"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -1025,53 +1025,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -1079,87 +1079,87 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.mysql"
 purpose = "test"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.mysql:0.1.0"
+root-coordinate = "scoop:scoop.db.mysql:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -1172,37 +1172,37 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.mysql:0.1.0"
+coordinate = "scoop:scoop.db.mysql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db.sql.wire:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db.sql.wire:0.2.0",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = ["scoop:scoop.test:0.1.0"]
 
@@ -1211,15 +1211,15 @@ kind = "path"
 path = "packages/scoop.db.mysql"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -1228,33 +1228,33 @@ kind = "path"
 path = "packages/scoop.db.sql.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql:0.1.2"
+coordinate = "scoop:scoop.db.sql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
+    "scoop:scoop.db:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db.sql/0.1.2.tar.zst"
-sha256 = "4d64b16ce96cdaedb84d1681570c624d9263d813720bc2ca097da215a4dccc0e"
+archive = "archives/scoop/scoop.db.sql/0.2.0.tar.zst"
+sha256 = "213946d953c940294a5a10948bbd40a4fc4922dab14021824eb3ea027857c261"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -1263,53 +1263,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -1317,8 +1317,8 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.test:0.1.0"
@@ -1331,83 +1331,83 @@ kind = "sysroot"
 name = "scoop.test"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.postgresql"
 purpose = "production"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.postgresql:0.1.0"
+root-coordinate = "scoop:scoop.db.postgresql:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -1420,37 +1420,37 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.postgresql:0.1.0"
+coordinate = "scoop:scoop.db.postgresql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db.sql.wire:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db.sql.wire:0.2.0",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -1459,15 +1459,15 @@ kind = "path"
 path = "packages/scoop.db.postgresql"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -1476,33 +1476,33 @@ kind = "path"
 path = "packages/scoop.db.sql.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql:0.1.2"
+coordinate = "scoop:scoop.db.sql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
+    "scoop:scoop.db:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db.sql/0.1.2.tar.zst"
-sha256 = "4d64b16ce96cdaedb84d1681570c624d9263d813720bc2ca097da215a4dccc0e"
+archive = "archives/scoop/scoop.db.sql/0.2.0.tar.zst"
+sha256 = "213946d953c940294a5a10948bbd40a4fc4922dab14021824eb3ea027857c261"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -1511,53 +1511,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -1565,87 +1565,87 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.postgresql"
 purpose = "test"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.postgresql:0.1.0"
+root-coordinate = "scoop:scoop.db.postgresql:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -1658,37 +1658,37 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.postgresql:0.1.0"
+coordinate = "scoop:scoop.db.postgresql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db.sql.wire:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db.sql.wire:0.2.0",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = ["scoop:scoop.test:0.1.0"]
 
@@ -1697,15 +1697,15 @@ kind = "path"
 path = "packages/scoop.db.postgresql"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -1714,33 +1714,33 @@ kind = "path"
 path = "packages/scoop.db.sql.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql:0.1.2"
+coordinate = "scoop:scoop.db.sql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
+    "scoop:scoop.db:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db.sql/0.1.2.tar.zst"
-sha256 = "4d64b16ce96cdaedb84d1681570c624d9263d813720bc2ca097da215a4dccc0e"
+archive = "archives/scoop/scoop.db.sql/0.2.0.tar.zst"
+sha256 = "213946d953c940294a5a10948bbd40a4fc4922dab14021824eb3ea027857c261"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -1749,53 +1749,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -1803,8 +1803,8 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.test:0.1.0"
@@ -1817,83 +1817,83 @@ kind = "sysroot"
 name = "scoop.test"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.sql.wire"
 purpose = "production"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+root-coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -1906,35 +1906,35 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
@@ -1943,33 +1943,33 @@ kind = "path"
 path = "packages/scoop.db.sql.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql:0.1.2"
+coordinate = "scoop:scoop.db.sql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
+    "scoop:scoop.db:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db.sql/0.1.2.tar.zst"
-sha256 = "4d64b16ce96cdaedb84d1681570c624d9263d813720bc2ca097da215a4dccc0e"
+archive = "archives/scoop/scoop.db.sql/0.2.0.tar.zst"
+sha256 = "213946d953c940294a5a10948bbd40a4fc4922dab14021824eb3ea027857c261"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -1978,53 +1978,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -2032,87 +2032,87 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.sql.wire"
 purpose = "test"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+root-coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -2125,35 +2125,35 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql.wire:0.1.0"
+coordinate = "scoop:scoop.db.sql.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db.sql:0.1.2",
-    "scoop:scoop.db.wire:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.db.sql:0.2.0",
+    "scoop:scoop.db.wire:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = ["scoop:scoop.test:0.1.0"]
 
@@ -2162,33 +2162,33 @@ kind = "path"
 path = "packages/scoop.db.sql.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.sql:0.1.2"
+coordinate = "scoop:scoop.db.sql:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
+    "scoop:scoop.db:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db.sql/0.1.2.tar.zst"
-sha256 = "4d64b16ce96cdaedb84d1681570c624d9263d813720bc2ca097da215a4dccc0e"
+archive = "archives/scoop/scoop.db.sql/0.2.0.tar.zst"
+sha256 = "213946d953c940294a5a10948bbd40a4fc4922dab14021824eb3ea027857c261"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -2197,53 +2197,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -2251,8 +2251,8 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.test:0.1.0"
@@ -2265,121 +2265,121 @@ kind = "sysroot"
 name = "scoop.test"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.surrealdb"
 purpose = "production"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.surrealdb:0.1.0"
+root-coordinate = "scoop:scoop.db.surrealdb:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.charset:0.1.5"
+coordinate = "scoop:scoop.charset:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.text.backend:0.1.5",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.text.backend:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.charset/0.1.5.tar.zst"
-sha256 = "4c982d734494634160f655c57e242f9555e35739c769a0b404eda3c1227caac0"
+archive = "archives/scoop/scoop.charset/0.2.0.tar.zst"
+sha256 = "17393d0b0c13098d8f7b3ccb5005e2fd49e64f5896533d3c56db1da17fa4bd6c"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.compression:0.1.3"
+coordinate = "scoop:scoop.compression:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.compression/0.1.3.tar.zst"
-sha256 = "3dcc674741c3807c470367a6d50908ad30a248d2b6ed85547f1b3addf9745d33"
+archive = "archives/scoop/scoop.compression/0.2.0.tar.zst"
+sha256 = "fd5c0155f69d2976d2cb8891bfc0ed0561d61df5adf24918e41f29fb9f095430"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.compression/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "1c7f9be8218e851273116ee9ed48a43ffe1a0f5b8214c5faa89a37ca247c6263"
+archive = "archives/scoop/scoop.compression/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "83f23eef873896dd09150cb2abc4a6de6e95b84d7339ef79d0cb4e74ff0ec194"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -2392,36 +2392,36 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.surrealdb:0.1.0"
+coordinate = "scoop:scoop.db.surrealdb:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.http.client:0.1.3",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.http.client:0.2.0",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
@@ -2430,137 +2430,137 @@ kind = "path"
 path = "packages/scoop.db.surrealdb"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http.asyncio:0.1.3"
+coordinate = "scoop:scoop.http.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
-    "scoop:scoop.compression:0.1.3",
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
+    "scoop:scoop.compression:0.2.0",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.http:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.http:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http.asyncio/0.1.3.tar.zst"
-sha256 = "5b6b32e051e9eea7b078b45bdf6cdbd4819a9ac456e4685fe34fa54a524eff26"
+archive = "archives/scoop/scoop.http.asyncio/0.2.0.tar.zst"
+sha256 = "2e507ec18f8bc160e14e72b5396f643dca30c130e6cf6a371ee493384328fc97"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http.client:0.1.3"
+coordinate = "scoop:scoop.http.client:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
-    "scoop:scoop.charset:0.1.5",
-    "scoop:scoop.compression:0.1.3",
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
+    "scoop:scoop.charset:0.2.0",
+    "scoop:scoop.compression:0.2.0",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.http.asyncio:0.1.3",
-    "scoop:scoop.http:0.1.3",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.http.asyncio:0.2.0",
+    "scoop:scoop.http:0.2.0",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http.client/0.1.3.tar.zst"
-sha256 = "99ac986421ff944409f493af4bec7e56e89ae272f80cd1465b4e7f7028379d24"
+archive = "archives/scoop/scoop.http.client/0.2.0.tar.zst"
+sha256 = "23771f4486ca996c98dbce8d02be1a8178c70c73e344be9cff859e87dd40d51a"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http:0.1.3"
+coordinate = "scoop:scoop.http:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.charset:0.1.5",
-    "scoop:scoop.compression:0.1.3",
+    "scoop:scoop.charset:0.2.0",
+    "scoop:scoop.compression:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.idna:0.1.4",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.idna:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http/0.1.3.tar.zst"
-sha256 = "1eeac94c2912e7a6346bb3d5af99523ffc0d49b5f2e0c5cd01865fa99fdd7585"
+archive = "archives/scoop/scoop.http/0.2.0.tar.zst"
+sha256 = "bfb51b8fa795eacbeb3867e62d6d31e6bde583d613ee9bbd4260de966a828146"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.idna:0.1.4"
+coordinate = "scoop:scoop.idna:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.text.backend:0.1.5",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.text.backend:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.idna/0.1.4.tar.zst"
-sha256 = "129a2d35c7e257d324a7f29e462d1660310c453f586c581bdb3fe19e03bb6924"
+archive = "archives/scoop/scoop.idna/0.2.0.tar.zst"
+sha256 = "ed3f437bcdca40b12b1c31e6d71f93845a76e6664d5aab63b463ddb7fb228386"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -2568,156 +2568,156 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.text.backend:0.1.5"
+coordinate = "scoop:scoop.text.backend:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.text.backend/0.1.5.tar.zst"
-sha256 = "24fa4e4aed7af5c10fde28316985590d16374e5c95d2c0bc3c16a8aa45a83946"
+archive = "archives/scoop/scoop.text.backend/0.2.0.tar.zst"
+sha256 = "5f47428db320ebefa18de3cdb54cf1391264bcfbc798ac63c0fdecf0db8e5460"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.url:0.1.4"
+coordinate = "scoop:scoop.url:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.idna:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.idna:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.url/0.1.4.tar.zst"
-sha256 = "fa1af4bcaf189f56f92b4ab2c5d426e13d8bfb400809f3ff71eef8d929112af7"
+archive = "archives/scoop/scoop.url/0.2.0.tar.zst"
+sha256 = "4e14d95feb7e3d2bbe0d01e195582f58e9102e4f0c23f876f93435645527ad79"
 
 [[resolutions]]
 root = "packages/scoop.db.surrealdb"
 purpose = "test"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.surrealdb:0.1.0"
+root-coordinate = "scoop:scoop.db.surrealdb:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.charset:0.1.5"
+coordinate = "scoop:scoop.charset:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.text.backend:0.1.5",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.text.backend:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.charset/0.1.5.tar.zst"
-sha256 = "4c982d734494634160f655c57e242f9555e35739c769a0b404eda3c1227caac0"
+archive = "archives/scoop/scoop.charset/0.2.0.tar.zst"
+sha256 = "17393d0b0c13098d8f7b3ccb5005e2fd49e64f5896533d3c56db1da17fa4bd6c"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.compression:0.1.3"
+coordinate = "scoop:scoop.compression:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.compression/0.1.3.tar.zst"
-sha256 = "3dcc674741c3807c470367a6d50908ad30a248d2b6ed85547f1b3addf9745d33"
+archive = "archives/scoop/scoop.compression/0.2.0.tar.zst"
+sha256 = "fd5c0155f69d2976d2cb8891bfc0ed0561d61df5adf24918e41f29fb9f095430"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.compression/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "1c7f9be8218e851273116ee9ed48a43ffe1a0f5b8214c5faa89a37ca247c6263"
+archive = "archives/scoop/scoop.compression/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "83f23eef873896dd09150cb2abc4a6de6e95b84d7339ef79d0cb4e74ff0ec194"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -2730,36 +2730,36 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.surrealdb:0.1.0"
+coordinate = "scoop:scoop.db.surrealdb:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.http.client:0.1.3",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.http.client:0.2.0",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = ["scoop:scoop.test:0.1.0"]
 
@@ -2768,137 +2768,137 @@ kind = "path"
 path = "packages/scoop.db.surrealdb"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http.asyncio:0.1.3"
+coordinate = "scoop:scoop.http.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
-    "scoop:scoop.compression:0.1.3",
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
+    "scoop:scoop.compression:0.2.0",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.http:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.http:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http.asyncio/0.1.3.tar.zst"
-sha256 = "5b6b32e051e9eea7b078b45bdf6cdbd4819a9ac456e4685fe34fa54a524eff26"
+archive = "archives/scoop/scoop.http.asyncio/0.2.0.tar.zst"
+sha256 = "2e507ec18f8bc160e14e72b5396f643dca30c130e6cf6a371ee493384328fc97"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http.client:0.1.3"
+coordinate = "scoop:scoop.http.client:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
-    "scoop:scoop.charset:0.1.5",
-    "scoop:scoop.compression:0.1.3",
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
+    "scoop:scoop.charset:0.2.0",
+    "scoop:scoop.compression:0.2.0",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.http.asyncio:0.1.3",
-    "scoop:scoop.http:0.1.3",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.http.asyncio:0.2.0",
+    "scoop:scoop.http:0.2.0",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http.client/0.1.3.tar.zst"
-sha256 = "99ac986421ff944409f493af4bec7e56e89ae272f80cd1465b4e7f7028379d24"
+archive = "archives/scoop/scoop.http.client/0.2.0.tar.zst"
+sha256 = "23771f4486ca996c98dbce8d02be1a8178c70c73e344be9cff859e87dd40d51a"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.http:0.1.3"
+coordinate = "scoop:scoop.http:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.charset:0.1.5",
-    "scoop:scoop.compression:0.1.3",
+    "scoop:scoop.charset:0.2.0",
+    "scoop:scoop.compression:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.idna:0.1.4",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.url:0.1.4",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.idna:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.url:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.http/0.1.3.tar.zst"
-sha256 = "1eeac94c2912e7a6346bb3d5af99523ffc0d49b5f2e0c5cd01865fa99fdd7585"
+archive = "archives/scoop/scoop.http/0.2.0.tar.zst"
+sha256 = "bfb51b8fa795eacbeb3867e62d6d31e6bde583d613ee9bbd4260de966a828146"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.idna:0.1.4"
+coordinate = "scoop:scoop.idna:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.text.backend:0.1.5",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.text.backend:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.idna/0.1.4.tar.zst"
-sha256 = "129a2d35c7e257d324a7f29e462d1660310c453f586c581bdb3fe19e03bb6924"
+archive = "archives/scoop/scoop.idna/0.2.0.tar.zst"
+sha256 = "ed3f437bcdca40b12b1c31e6d71f93845a76e6664d5aab63b463ddb7fb228386"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -2906,8 +2906,8 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.test:0.1.0"
@@ -2920,114 +2920,114 @@ kind = "sysroot"
 name = "scoop.test"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.text.backend:0.1.5"
+coordinate = "scoop:scoop.text.backend:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.text.backend/0.1.5.tar.zst"
-sha256 = "24fa4e4aed7af5c10fde28316985590d16374e5c95d2c0bc3c16a8aa45a83946"
+archive = "archives/scoop/scoop.text.backend/0.2.0.tar.zst"
+sha256 = "5f47428db320ebefa18de3cdb54cf1391264bcfbc798ac63c0fdecf0db8e5460"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.url:0.1.4"
+coordinate = "scoop:scoop.url:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.idna:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.idna:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.url/0.1.4.tar.zst"
-sha256 = "fa1af4bcaf189f56f92b4ab2c5d426e13d8bfb400809f3ff71eef8d929112af7"
+archive = "archives/scoop/scoop.url/0.2.0.tar.zst"
+sha256 = "4e14d95feb7e3d2bbe0d01e195582f58e9102e4f0c23f876f93435645527ad79"
 
 [[resolutions]]
 root = "packages/scoop.db.wire"
 purpose = "production"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.wire:0.1.0"
+root-coordinate = "scoop:scoop.db.wire:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -3040,37 +3040,37 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
@@ -3079,53 +3079,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -3133,87 +3133,87 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
 
 [[resolutions]]
 root = "packages/scoop.db.wire"
 purpose = "test"
 target = "aarch64-apple-darwin"
-root-coordinate = "scoop:scoop.db.wire:0.1.0"
+root-coordinate = "scoop:scoop.db.wire:0.2.0"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.asyncio:0.1.4"
+coordinate = "scoop:scoop.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.concurrent:0.1.4",
+    "scoop:scoop.concurrent:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.asyncio/0.1.4.tar.zst"
-sha256 = "6b356f3cdf492316a5065d07a984844d3e831919166df73d82a75e289c8964f8"
+archive = "archives/scoop/scoop.asyncio/0.2.0.tar.zst"
+sha256 = "1c77d17fb292a18b65a62a2641e462c05ac59a63c60ead6ca10c91277585dc20"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.concurrent:0.1.4"
+coordinate = "scoop:scoop.concurrent:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.concurrent/0.1.4.tar.zst"
-sha256 = "d3c0cc772cc4b8e63eff227f122a0dd47f0cf5472e98f16d63fc4c6e3dbf8709"
+archive = "archives/scoop/scoop.concurrent/0.2.0.tar.zst"
+sha256 = "756fefa6cbeedca92a01a833c87e930571256c9a97c4b19e698ebf7b2260fca8"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.core:0.1.0"
@@ -3226,37 +3226,37 @@ kind = "sysroot"
 name = "scoop.core"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.crypto:0.1.3"
+coordinate = "scoop:scoop.crypto:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.json:0.1.4",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.json:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.crypto/0.1.3.tar.zst"
-sha256 = "35c88deca484c9cff4f036236e946d476a5a65f033093ae6e55787bced4c0545"
+archive = "archives/scoop/scoop.crypto/0.2.0.tar.zst"
+sha256 = "80aabb135aa422eed701b7f088675298cde775add5d41c4b21d90c83d134fcd9"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.crypto/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe08cb8a961c88315718c20117b64bb9ad8983690bee1f95322b3ed866bf086b"
+archive = "archives/scoop/scoop.crypto/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "cb2b74e3e331b36ca87924ace7e63101b427f997f4d01c577d62cd3a84b08717"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db.wire:0.1.0"
+coordinate = "scoop:scoop.db.wire:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.db:0.1.2",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls.asyncio:0.1.3",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.db:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls.asyncio:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = ["scoop:scoop.test:0.1.0"]
 
@@ -3265,53 +3265,53 @@ kind = "path"
 path = "packages/scoop.db.wire"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.db:0.1.2"
+coordinate = "scoop:scoop.db:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.db/0.1.2.tar.zst"
-sha256 = "48fe8ace6e2931ca31b97304a5af1ce64f67514d31de762f322569db9dc8abf1"
+archive = "archives/scoop/scoop.db/0.2.0.tar.zst"
+sha256 = "587cd8d1581b0f6e48d771a0ee42c52e518939ae3ebb855a0fdd9709efb1bbf4"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.json:0.1.4"
+coordinate = "scoop:scoop.json:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.json/0.1.4.tar.zst"
-sha256 = "0462afa71d085945307aba6d008fa7454700357b8b117cb20893f8f2e7aa962b"
+archive = "archives/scoop/scoop.json/0.2.0.tar.zst"
+sha256 = "0161eb37523e853bd288798d9ef4899e09adbe154342a4e71f2a389a222004ad"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.platform:0.1.5"
+coordinate = "scoop:scoop.platform:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.platform/0.1.5.tar.zst"
-sha256 = "4599504a96a3f86c4e1e88e233cb82482645db66f11fb205cfb40ba9d6e99acd"
+archive = "archives/scoop/scoop.platform/0.2.0.tar.zst"
+sha256 = "18b07a67cd29e1adc4d162c1dd1139afb3d33a7a94e98a6b2ad2bb9478661fce"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.std:0.1.2"
+coordinate = "scoop:scoop.std:0.2.0"
 kind = "library"
 dependencies = ["scoop:scoop.core:0.1.0"]
 test-dependencies = []
@@ -3319,8 +3319,8 @@ test-dependencies = []
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.std/0.1.2.tar.zst"
-sha256 = "d35d4140b994648deb64c886f1547cbd8aa607ce9c228426f39dee17c895ebfd"
+archive = "archives/scoop/scoop.std/0.2.0.tar.zst"
+sha256 = "7783a48bf24f1a3a6e64fd5b83e5c842c7949b1d4b8911785a0be8155564a31d"
 
 [[resolutions.nodes]]
 coordinate = "scoop:scoop.test:0.1.0"
@@ -3333,41 +3333,41 @@ kind = "sysroot"
 name = "scoop.test"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls.asyncio:0.1.3"
+coordinate = "scoop:scoop.tls.asyncio:0.2.0"
 kind = "library"
 dependencies = [
-    "scoop:scoop.asyncio:0.1.4",
+    "scoop:scoop.asyncio:0.2.0",
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
-    "scoop:scoop.tls:0.1.3",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
+    "scoop:scoop.tls:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls.asyncio/0.1.3.tar.zst"
-sha256 = "1d9f16381b8db1ab7317fdcad2d77abdf2568c85bf29bbd4f8685a11d43c0928"
+archive = "archives/scoop/scoop.tls.asyncio/0.2.0.tar.zst"
+sha256 = "0d5dcca390f9f635295710b8cf9575e16176440063f660733b6fabbdf7f2e9d9"
 
 [[resolutions.nodes]]
-coordinate = "scoop:scoop.tls:0.1.3"
+coordinate = "scoop:scoop.tls:0.2.0"
 kind = "library"
 dependencies = [
     "scoop:scoop.core:0.1.0",
-    "scoop:scoop.crypto:0.1.3",
-    "scoop:scoop.platform:0.1.5",
-    "scoop:scoop.std:0.1.2",
+    "scoop:scoop.crypto:0.2.0",
+    "scoop:scoop.platform:0.2.0",
+    "scoop:scoop.std:0.2.0",
 ]
 test-dependencies = []
 
 [resolutions.nodes.source]
 kind = "registry"
 registry = "https://registry.scoop-lang.org/"
-archive = "archives/scoop/scoop.tls/0.1.3.tar.zst"
-sha256 = "1a602bdd4d5732e5cc454287b5ea53e82d464d1962cd0aca578e0c948d8821f1"
+archive = "archives/scoop/scoop.tls/0.2.0.tar.zst"
+sha256 = "4b5341f3cfe568130290c1de8fd91fcc793b83ca8a41dc186db2c68b6185e9d7"
 
 [resolutions.nodes.source.native]
-archive = "archives/scoop/scoop.tls/0.1.3/aarch64-apple-darwin.tar.zst"
-sha256 = "fe7ef02a4033267bf27d1c66eef095ffbc5df4ea16a1fe4acd1b42b26e0ec139"
+archive = "archives/scoop/scoop.tls/0.2.0/aarch64-apple-darwin.tar.zst"
+sha256 = "c91600fca6906663b852054cbefcd6bbf36a6d281dec105978d02d2c9bb1a980"
